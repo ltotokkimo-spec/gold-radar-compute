@@ -1,0 +1,17 @@
+name: check-token
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 檢查金鑰（只印是/否，不印任何私人內容）
+        env:
+          GH_TOKEN: ${{ secrets.MODEL_REPO_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "金鑰存在: 否"; exit 1; fi
+          echo "金鑰存在: 是"
+          echo -n "可讀私人庫: "; gh api repos/ltotokkimo-spec/gold-radar-model --jq '.permissions.pull' || echo 否
+          echo -n "可寫私人庫: "; gh api repos/ltotokkimo-spec/gold-radar-model --jq '.permissions.push' || echo 否
+          echo -n "能讀金雷達 App 庫（應為否）: "; (gh api repos/ltotokkimo-spec/new-1016 --jq '.permissions.push' 2>/dev/null) || echo 否
