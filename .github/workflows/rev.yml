@@ -1,0 +1,47 @@
+name: rev
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "起日 YYYY-MM-DD", required: true}
+      end: {description: "迄日 YYYY-MM-DD", required: true}
+permissions:
+  contents: read
+  actions: write          # 只用來啟動下一棒（本庫自己的工作流程）
+concurrency: {group: rev, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 取回已抓過的資料（只為了跳過；不印內容）
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          git clone -q --depth 1 -b data "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git" priv 2>/dev/null || mkdir -p priv/data/raw
+          mkdir -p data/raw; cp -r priv/data/raw/. data/raw/ 2>/dev/null || true
+          echo "已有檔數: $(find data/raw -name '*.gz' | wc -l)"
+      - name: 抓資料（連續被封鎖會自動停止；只印統計）
+        id: fetch
+        run: |
+          python -m data.fetch_rev --start "${{ inputs.start }}" --end "${{ inputs.end }}" --budget-min 320 --cache data/raw/rev | tee out.txt
+          echo "last=$(tail -1 out.txt | tr -d '\n')" >> "$GITHUB_OUTPUT"
+      - name: 存回私人庫 data 分支
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          cd priv 2>/dev/null || exit 1
+          [ -d .git ] || { git init -q -b data; git remote add origin "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git"; }
+          mkdir -p data/raw; cp -r ../data/raw/. data/raw/
+          git config user.name backfill-bot; git config user.email bot@users.noreply.github.com
+          git add -f data/raw; git commit -qm "資料更新 $(date -u +%F)" || echo "無新增"
+          git push -q origin HEAD:data
+      - name: 沒抓完就派下一棒（被封鎖則停止）
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          L='${{ steps.fetch.outputs.last }}'
+          if echo "$L" | grep -q "預算用完"; then
+            gh workflow run rev.yml -f start="${{ inputs.start }}" -f end="${{ inputs.end }}"; echo "已派下一棒"
+          else echo "結束：$L"; fi
