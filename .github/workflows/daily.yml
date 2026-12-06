@@ -1,0 +1,42 @@
+name: daily
+# 每個交易日收盤後補抓最新幾天的行情、法人、除權息、月營收、公告，存回私人庫 data 分支（已抓過的跳過；不碰其他工作流程的檔案）
+on:
+  schedule:
+    - cron: '0 11 * * 1-5'
+    - cron: '30 13 * * 1-5'
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: datawrite, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 取回已抓過的資料
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          git clone -q --depth 1 -b data "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git" priv 2>/dev/null || { echo "取不到資料分支"; exit 1; }
+          mkdir -p data/raw; cp -r priv/data/raw/. data/raw/
+      - name: 補抓最新資料
+        run: |
+          S=$(date -u -d '+8 hours -10 days' +%F); E=$(date -u -d '+8 hours' +%F); S4=$(date -u -d '+8 hours -4 days' +%F)
+          YM=$(date -u -d '+8 hours' +%Y%m); PM=$(date -u -d '+8 hours -1 month' +%Y%m)
+          rm -f data/raw/exdiv/${YM}.* data/raw/rev/${YM}.* data/raw/rev/${PM}.*
+          for d in 0 1 2 3 4; do rm -f data/raw/news/$(date -u -d "+8 hours -$d days" +%Y%m%d).json.gz; done
+          python -m data.fetch_daily --start "$S" --end "$E" --budget-min 25 --cache data/raw || true
+          python -m data.fetch_exdiv --start "$(date -u -d '+8 hours' +%Y-%m-01)" --end "$E" --budget-min 10 --cache data/raw/exdiv || true
+          python -m data.fetch_rev --start "$(date -u -d '+8 hours -1 month' +%Y-%m-01)" --end "$E" --budget-min 10 --cache data/raw/rev || true
+          python -m data.fetch_news --start "$S4" --end "$E" --budget-min 10 --cache data/raw/news || true
+      - name: 存回私人庫 data 分支
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          cd priv
+          mkdir -p data/raw; cp -r ../data/raw/. data/raw/
+          git config user.name daily-bot; git config user.email bot@users.noreply.github.com
+          git add -f data/raw; git commit -qm "每日資料更新 $(date -u +%F)" || { echo "無新增"; exit 0; }
+          git push -q origin HEAD:data || { git pull -q --rebase origin data && git push -q origin HEAD:data; }
