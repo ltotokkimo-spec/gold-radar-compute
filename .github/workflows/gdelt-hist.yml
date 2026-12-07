@@ -1,6 +1,8 @@
 name: gdelt-hist
 on:
   workflow_dispatch:
+    inputs:
+      keys: {description: '只跑這些 key（逗號分隔；空白=全部）', default: ''}
 permissions:
   contents: read
 jobs:
@@ -41,8 +43,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m data.fetch_gdelt_hist --key "${{ matrix.item.key }}" --query "${{ matrix.item.q }}" --out out/gdelt
-      - uses: actions/upload-artifact@v4
+      - if: inputs.keys == '' || contains(inputs.keys, matrix.item.key)
+        env:
+          KEY: ${{ matrix.item.key }}
+          Q: ${{ matrix.item.q }}
+        run: python -m data.fetch_gdelt_hist --key "$KEY" --query "$Q" --out out/gdelt
+      - if: inputs.keys == '' || contains(inputs.keys, matrix.item.key)
+        uses: actions/upload-artifact@v4
         with:
           name: gdelt-${{ matrix.item.key }}
           path: out/gdelt
