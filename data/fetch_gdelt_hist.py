@@ -26,6 +26,6 @@ def main():
             except Exception: print("缺", a.key, y, mode, flush=True)
             time.sleep(25)
         print(a.key, y, len(res["tone"]), len(res["vol"]), flush=True)
-    json.dump(res, open(f"{a.out}/{a.key}.json", "w"), ensure_ascii=False)
+        json.dump(res, open(f"{a.out}/{a.key}.json", "w"), ensure_ascii=False)     # 每年存一次，逾時也留得住已抓的部分
 if __name__ == "__main__":
     main()

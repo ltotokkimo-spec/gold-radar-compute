@@ -8,9 +8,10 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 5
       matrix:
         item:
           - {key: nvidia, q: "nvidia"}
@@ -48,7 +49,7 @@ jobs:
           KEY: ${{ matrix.item.key }}
           Q: ${{ matrix.item.q }}
         run: python -m data.fetch_gdelt_hist --key "$KEY" --query "$Q" --out out/gdelt
-      - if: inputs.keys == '' || contains(inputs.keys, matrix.item.key)
+      - if: always() && (inputs.keys == '' || contains(inputs.keys, matrix.item.key))
         uses: actions/upload-artifact@v4
         with:
           name: gdelt-${{ matrix.item.key }}
