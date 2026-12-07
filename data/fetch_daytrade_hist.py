@@ -13,10 +13,11 @@ from data.fetch_extra_hist import get
 def twse_url(d): return f"https://www.twse.com.tw/rwd/zh/dayTrading/TWTB4U?date={d:%Y%m%d}&selectType=All&response=json"
 def tpex_urls(d):
     q = f"{d:%Y}%2F{d:%m}%2F{d:%d}"; roc = f"{d.year - 1911}%2F{d:%m}%2F{d:%d}"
-    return [f"https://www.tpex.org.tw/www/zh-tw/intraday/stat?date={q}&response=json",
-            f"https://www.tpex.org.tw/www/zh-tw/intraday/trading?date={q}&response=json",
-            f"https://www.tpex.org.tw/www/zh-tw/intraday/daily?date={q}&response=json",
-            f"https://www.tpex.org.tw/web/stock/trading/intraday_trading/intraday_trading_list_result.php?l=zh-tw&d={roc}&s=0,asc"]
+    return [f"https://www.tpex.org.tw/www/zh-tw/intraday/stat?type=Daily&date={q}&id=&response=json",
+            f"https://www.tpex.org.tw/www/zh-tw/intraday/stat?type=daily&date={q}&response=json",
+            f"https://www.tpex.org.tw/web/stock/trading/intraday_stat/intraday_trading_stat_result.php?l=zh-tw&d={roc}",
+            f"https://www.tpex.org.tw/web/stock/trading/intraday_stat/intraday_trading_stat_result.php?l=zh-tw&o=json&d={roc}&s=0,asc",
+            f"https://www.tpex.org.tw/www/zh-tw/intraday/stat?date={q}&id=&response=json"]
 
 def tables(j):
     if not j: return []
@@ -58,7 +59,7 @@ def probe(ds):
         j = get(host, u)
         print("==", nm, u)
         if not j: print("  無回應／非 JSON"); continue
-        print("  keys:", list(j.keys())[:12])
+        print("  keys:", list(j.keys())[:12], "stat:", str(j.get("stat"))[:80])
         for f, data in tables(j): print("  fields:", f, "| 列數:", len(data), "| 首列:", (data[:1] or [""])[0])
         p = parse(j); print("  解析出", len(p), "檔", list(p.items())[:2])
 
