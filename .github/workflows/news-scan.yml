@@ -1,0 +1,47 @@
+name: news-scan
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: news-scan, cancel-in-progress: false}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 掃描（log 只印總數）
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          R="https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git"
+          git clone -q --depth 1 -b newsscan "$R" st 2>/dev/null || { mkdir st; cd st; git init -q -b newsscan; git remote add origin "$R"; cd ..; }
+          git clone -q --depth 1 --filter=blob:none --sparse -b main "$R" pm && (cd pm && git sparse-checkout set state/watch state >/dev/null 2>&1)
+          python -m data.news_scan --groups data/news_groups.json --watch pm/state/watch/stocks.json --state st --out st/alerts.json
+          cd st; git config user.name news-bot; git config user.email bot@users.noreply.github.com
+          git add -A; git commit -qm "scan" || true; git push -q origin HEAD:newsscan
+      - name: 有警示才寫入私人庫待發 LINE
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          python - <<'PY'
+          import json, subprocess, sys
+          A = json.load(open("st/alerts.json", encoding="utf-8"))["alerts"]
+          if not A: print("no alerts"); sys.exit(0)
+          for i in range(4):
+              subprocess.run("cd pm && git pull -q --rebase origin main", shell=True)
+              p = "pm/state/line-notify.json"; j = json.load(open(p, encoding="utf-8"))
+              for a in A:
+                  head = "🚨【新聞緊急警示】" if a["level"] == 3 else "【新聞提醒】"
+                  who = ("你的範例股 " if a["stock"] else "") + a["label"]
+                  txt = f"{head}{who}：近 30 分鐘 {a['n']} 則新報導（平常約 {a['base']} 則），負面 {a['neg']} 則。\n" + "\n".join("・" + t[:60] for t in a["titles"]) + "\n（自動掃描，僅供參考，未經驗證，不是買賣建議）"
+                  j["pending"].append({"urgent": True, "text": txt} if a["level"] == 3 else txt)
+              json.dump(j, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              r = subprocess.run('cd pm && git config user.name news-bot && git config user.email bot@users.noreply.github.com && git add state/line-notify.json && git commit -qm "新聞掃描警示" && git push -q origin HEAD:main', shell=True)
+              if r.returncode == 0: print("queued", len(A)); break
+              subprocess.run("cd pm && git reset -q --hard origin/main", shell=True)
+          PY
