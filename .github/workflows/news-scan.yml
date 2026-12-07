@@ -38,7 +38,7 @@ jobs:
               for a in A:
                   head = "🚨【新聞緊急警示】" if a["level"] == 3 else "【新聞提醒】"
                   who = ("你的範例股 " if a["stock"] else "") + a["label"]
-                  txt = f"{head}{who}：近 30 分鐘 {a['n']} 則新報導（平常約 {a['base']} 則），負面 {a['neg']} 則。\n" + "\n".join("・" + t[:60] for t in a["titles"]) + "\n（自動掃描，僅供參考，未經驗證，不是買賣建議）"
+                  txt = f"{head}{who}：上次掃描後新增 {a['n']} 則報導（平常每次約 {a['base']} 則），負面 {a['neg']} 則。\n" + "\n".join("・" + t[:60] for t in a["titles"]) + "\n（自動掃描，僅供參考，未經驗證，不是買賣建議）"
                   j["pending"].append({"urgent": True, "text": txt} if a["level"] == 3 else txt)
               json.dump(j, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
               r = subprocess.run('cd pm && git config user.name news-bot && git config user.email bot@users.noreply.github.com && git add state/line-notify.json && git commit -qm "新聞掃描警示" && git push -q origin HEAD:main', shell=True)

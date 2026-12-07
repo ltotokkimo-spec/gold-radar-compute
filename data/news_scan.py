@@ -41,13 +41,14 @@ def main():
         items = fetch(g["q"]); time.sleep(1.2)
         if items is None: continue
         ok += 1; seen = set(S["seen"].get(g["key"], []))
-        fresh = [(t, l) for t, l, p in items if hashlib.md5(l.encode()).hexdigest()[:12] not in seen and (p is None or now - p < timedelta(hours=3))]
+        fresh = [(t, l) for t, l, p in items if hashlib.md5(l.encode()).hexdigest()[:12] not in seen and (p is None or now - p < timedelta(minutes=90))]
         S["seen"][g["key"]] = (list(seen) + [hashlib.md5(l.encode()).hexdigest()[:12] for _, l, _ in items])[-600:]
         n = len(fresh); tot_new += n
+        first = g["key"] not in S["hist"]                    # 第一次看到這個主題：只建立已讀清單，不發警示
         h = [x for x in S["hist"].get(g["key"], []) if now - datetime.fromisoformat(x[0]) < timedelta(days=7)]
         base = (sum(x[1] for x in h) / len(h)) if h else 0.0
         h.append([now.isoformat(), n]); S["hist"][g["key"]] = h
-        if n == 0: continue
+        if n == 0 or first: continue
         neg = [t for t, _ in fresh if any(w.lower() in t.lower() for w in NEG)]; strong = [t for t, _ in fresh if any(w in t for w in STRONG)]
         burst = (not warm) and len(h) >= 20 and n >= max(6, 4 * base + 2)
         level = 0
