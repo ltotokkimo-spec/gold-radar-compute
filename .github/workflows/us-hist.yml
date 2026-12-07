@@ -1,0 +1,25 @@
+name: us-hist
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m data.fetch_us_hist --out out/us
+      - name: 存回私人庫 ushist 分支
+        env:
+          T: ${{ secrets.MODEL_REPO_TOKEN }}
+        run: |
+          echo "::add-mask::$T"
+          git clone -q --depth 1 -b ushist "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git" priv 2>/dev/null || { mkdir priv; cd priv; git init -q -b ushist; git remote add origin "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git"; cd ..; }
+          cd priv; mkdir -p us; cp ../out/us/*.json us/
+          git config user.name us-hist-bot; git config user.email bot@users.noreply.github.com
+          git add -A; git commit -qm "美股匯率歷史 $(date -u +%F)" || echo 無新增
+          git push -q origin HEAD:ushist
