@@ -1,0 +1,70 @@
+name: gdelt-hist
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        item:
+          - {key: nvidia, q: "nvidia"}
+          - {key: jensen, q: "\"jensen huang\""}
+          - {key: trump, q: "trump"}
+          - {key: tsmc, q: "tsmc"}
+          - {key: apple, q: "apple iphone"}
+          - {key: microsoft, q: "microsoft"}
+          - {key: google, q: "google alphabet"}
+          - {key: amazon, q: "amazon aws"}
+          - {key: meta, q: "meta zuckerberg"}
+          - {key: tesla_musk, q: "tesla musk"}
+          - {key: amd, q: "amd chips"}
+          - {key: intel, q: "intel chips"}
+          - {key: samsung_hynix, q: "samsung sk hynix"}
+          - {key: micron, q: "micron memory"}
+          - {key: openai, q: "openai"}
+          - {key: asml, q: "asml"}
+          - {key: fed, q: "\"federal reserve\""}
+          - {key: tariff, q: "tariffs trade war"}
+          - {key: chip_export, q: "\"export controls\" chips"}
+          - {key: taiwan_strait, q: "\"taiwan strait\""}
+          - {key: ai_bubble, q: "\"ai bubble\""}
+          - {key: foxconn, q: "foxconn"}
+          - {key: mediatek, q: "mediatek"}
+          - {key: mkt_crash, q: "\"stock market\" crash selloff"}
+          - {key: recession, q: "recession fears"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m data.fetch_gdelt_hist --key "${{ matrix.item.key }}" --query "${{ matrix.item.q }}" --out out/gdelt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gdelt-${{ matrix.item.key }}
+          path: out/gdelt
+          if-no-files-found: warn
+  save:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+          merge-multiple: true
+      - name: 存回私人庫 gdelt 分支
+        env:
+          T: ${{ secrets.MODEL_REPO_TOKEN }}
+        run: |
+          echo "::add-mask::$T"
+          ls art | wc -l
+          git clone -q --depth 1 -b gdelt "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git" priv 2>/dev/null || { mkdir priv; cd priv; git init -q -b gdelt; git remote add origin "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git"; cd ..; }
+          cd priv; mkdir -p gdelt; cp ../art/*.json gdelt/
+          git config user.name gdelt-bot; git config user.email bot@users.noreply.github.com
+          git add -A; git commit -qm "GDELT 歷史 $(date -u +%F)" || echo 無新增
+          git push -q origin HEAD:gdelt
