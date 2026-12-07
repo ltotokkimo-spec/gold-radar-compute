@@ -7,7 +7,7 @@ SYMS = {"spx": "^GSPC", "ixic": "^IXIC", "sox": "^SOX", "vix": "^VIX", "nvda": "
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out/us"); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     for k, s in SYMS.items():
-        u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(s, safe='')}?range=max&interval=1d&includeAdjustedClose=true"
+        u = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(s, safe='')}?period1=946684800&period2={int(time.time())+86400}&interval=1d&includeAdjustedClose=true"
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=60) as r:
                 j = json.loads(r.read().decode())
