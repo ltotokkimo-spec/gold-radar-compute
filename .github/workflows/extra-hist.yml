@@ -1,0 +1,56 @@
+name: extra-hist
+# 歷史回補（融資融券、借券賣出、估值、大盤層級表）。每年一個工作並行，跑完彙整存回私人庫 extrahist 分支。公開庫分鐘數不計。
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: 'JSON 年份清單'
+        default: '[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]'
+      max_days:
+        description: '測試用：每年最多抓幾個交易日（0＝全部）'
+        default: '0'
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        year: ${{ fromJSON(inputs.years) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas pyarrow
+      - run: |
+          Y=${{ matrix.year }}; E="$Y-12-31"; [ "$Y" = "2026" ] && E="2026-12-04"
+          python -m data.fetch_extra_hist --start "$Y-01-01" --end "$E" --out out/extra --max-days ${{ inputs.max_days }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extra-${{ matrix.year }}
+          path: out/extra
+          if-no-files-found: warn
+  save:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+          merge-multiple: true
+      - name: 存回私人庫 extrahist 分支（只增不刪）
+        env:
+          T: ${{ secrets.MODEL_REPO_TOKEN }}
+        run: |
+          echo "::add-mask::$T"
+          ls -la art | head -50
+          git clone -q --depth 1 -b extrahist "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git" priv 2>/dev/null || { mkdir priv; cd priv; git init -q -b extrahist; git remote add origin "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git"; cd ..; }
+          cd priv; mkdir -p hist; cp ../art/* hist/
+          git config user.name extra-hist-bot; git config user.email bot@users.noreply.github.com
+          git add -A; git commit -qm "歷史回補 $(date -u +%F)" || echo 無新增
+          git push -q origin HEAD:extrahist
