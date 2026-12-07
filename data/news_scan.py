@@ -29,10 +29,13 @@ def fetch(q):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--groups", required=True); ap.add_argument("--watch", default=""); ap.add_argument("--state", required=True); ap.add_argument("--out", required=True)
     a = ap.parse_args(); os.makedirs(a.state, exist_ok=True); now = datetime.now(timezone.utc)
-    G = [dict(key=k, q=q, label=lb, stock=False) for k, q, lb in json.load(open(a.groups, encoding="utf-8"))]
+    G = [dict(key=k, q=q, label=lb, stock=False, kind="topic") for k, q, lb in json.load(open(a.groups, encoding="utf-8"))]
     if a.watch and os.path.exists(a.watch):
-        for s in json.load(open(a.watch, encoding="utf-8")).get("stocks", []):
-            G.append(dict(key="s_" + s["code"], q=f'"{s["name"]}"', label=s["name"], stock=True))
+        W = json.load(open(a.watch, encoding="utf-8"))
+        for kind, lst in (("hold", W.get("stocks", [])), ("cand", W.get("candidates", []))):
+            for s in lst:
+                if any(g["key"] == "s_" + s["code"] for g in G): continue
+                G.append(dict(key="s_" + s["code"], q=f'"{s["name"]}"', label=s["name"], stock=True, kind=kind))
     sp = os.path.join(a.state, "scan_state.json")
     S = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {"seen": {}, "hist": {}, "last_alert": {}, "first_run": now.isoformat()}
     warm = (now - datetime.fromisoformat(S.get("first_run", now.isoformat()))) < timedelta(hours=36)
@@ -63,7 +66,7 @@ def main():
         if level:
             S["last_alert"][g["key"]] = now.isoformat()
             top = (strong or neg or [t for t, _ in fresh])[:2]
-            alerts.append(dict(level=level, key=g["key"], label=g["label"], stock=g["stock"], n=n, base=round(base, 1), neg=len(neg), titles=top))
+            alerts.append(dict(level=level, key=g["key"], label=g["label"], stock=g["stock"], kind=g["kind"], n=n, base=round(base, 1), neg=len(neg), titles=top))
     json.dump(S, open(sp, "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(dict(made_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"), warmup=warm, groups_ok=ok, alerts=alerts), open(a.out, "w", encoding="utf-8"), ensure_ascii=False)
     print(f"groups_ok={ok}/{len(G)} new={tot_new} alerts={len(alerts)} warmup={warm}")

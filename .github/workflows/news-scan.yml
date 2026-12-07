@@ -37,7 +37,7 @@ jobs:
               p = "pm/state/line-notify.json"; j = json.load(open(p, encoding="utf-8"))
               for a in A:
                   head = "🚨【新聞緊急警示】" if a["level"] == 3 else "【新聞提醒】"
-                  who = ("你的範例股 " if a["stock"] else "") + a["label"]
+                  who = {"hold": "你的持股範例 ", "cand": "預計買入（TURN+ 候選）"}.get(a.get("kind"), "") + a["label"]
                   txt = f"{head}{who}：上次掃描後新增 {a['n']} 則報導（平常每次約 {a['base']} 則），負面 {a['neg']} 則。\n" + "\n".join("・" + t[:60] for t in a["titles"]) + "\n（自動掃描，僅供參考，未經驗證，不是買賣建議）"
                   j["pending"].append({"urgent": True, "text": txt} if a["level"] == 3 else txt)
               json.dump(j, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
