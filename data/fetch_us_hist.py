@@ -3,7 +3,7 @@ python -m data.fetch_us_hist --out out/us   →  out/us/<代號>.json（{date, o
 import argparse, json, os, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 UA = "Mozilla/5.0 (compatible; gold-radar-model/1.0)"
-SYMS = {"spx": "^GSPC", "ixic": "^IXIC", "sox": "^SOX", "vix": "^VIX", "nvda": "NVDA", "twii": "^TWII", "usdtwd": "TWD=X", "tsm": "TSM"}
+SYMS = {"spx": "^GSPC", "ixic": "^IXIC", "sox": "^SOX", "vix": "^VIX", "nvda": "NVDA", "twii": "^TWII", "usdtwd": "TWD=X", "tsm": "TSM", "aapl": "AAPL", "msft": "MSFT", "googl": "GOOGL", "amzn": "AMZN", "meta": "META", "tsla": "TSLA", "amd": "AMD", "avgo": "AVGO", "mu": "MU", "intc": "INTC", "asml": "ASML", "smh": "SMH", "qqq": "QQQ", "tnx": "^TNX", "dxy": "DX-Y.NYB"}
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out/us"); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     for k, s in SYMS.items():
