@@ -79,7 +79,7 @@ def day_market(d: date) -> dict:
         ("tpex_market", "tpex", f"https://www.tpex.org.tw/www/zh-tw/afterTrading/highlight?date={q}&response=json"),
         ("tpex_inst", "tpex", f"https://www.tpex.org.tw/www/zh-tw/insti/summary?type=Daily&date={q}&response=json")):
         j = get(host, u)
-        if j and (j.get("stat") in (None, "OK")):
+        if j and str(j.get("stat", "OK")).upper() == "OK":
             tabs = [t for t in ([j] if j.get("fields") else []) + (j.get("tables") or []) if t and t.get("fields") and t.get("data")]
             if tabs: m[k] = [dict(title=t.get("title"), fields=t["fields"], data=t["data"]) for t in tabs]
     return m
