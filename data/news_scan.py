@@ -40,6 +40,8 @@ def main():
     S = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {"seen": {}, "hist": {}, "last_alert": {}, "first_run": now.isoformat()}
     warm = (now - datetime.fromisoformat(S.get("first_run", now.isoformat()))) < timedelta(hours=36)
     alerts, tot_new, ok = [], 0, 0
+    tp = os.path.join(a.state, "stock_titles.json")      # 個股近 48 小時標題（只存標題與時間，供晨報 LLM 判讀）
+    TT = json.load(open(tp, encoding="utf-8")) if os.path.exists(tp) else {}
     for g in G:
         items = fetch(g["q"]); time.sleep(1.2)
         if items is None: continue
@@ -47,6 +49,11 @@ def main():
         fresh = [(t, l) for t, l, p in items if hashlib.md5(l.encode()).hexdigest()[:12] not in seen and (p is None or now - p < timedelta(minutes=90))]
         S["seen"][g["key"]] = (list(seen) + [hashlib.md5(l.encode()).hexdigest()[:12] for _, l, _ in items])[-600:]
         n = len(fresh); tot_new += n
+        if g["stock"]:
+            old = {t: ts for t, ts in TT.get(g["key"], [])}
+            for t, _, p in items:
+                if p is not None and now - p < timedelta(hours=48): old.setdefault(t, p.strftime("%Y-%m-%dT%H:%MZ"))
+            TT[g["key"]] = sorted(([t, ts] for t, ts in old.items() if now - datetime.strptime(ts, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc) < timedelta(hours=48)), key=lambda x: x[1], reverse=True)[:20]
         first = g["key"] not in S["hist"]                    # 第一次看到這個主題：只建立已讀清單，不發警示
         h = [x for x in S["hist"].get(g["key"], []) if now - datetime.fromisoformat(x[0]) < timedelta(days=7)]
         base = (sum(x[1] for x in h) / len(h)) if h else 0.0
@@ -68,6 +75,7 @@ def main():
             top = (strong or neg or [t for t, _ in fresh])[:2]
             alerts.append(dict(level=level, key=g["key"], label=g["label"], stock=g["stock"], kind=g["kind"], n=n, base=round(base, 1), neg=len(neg), titles=top))
     json.dump(S, open(sp, "w", encoding="utf-8"), ensure_ascii=False)
+    keys = {g["key"] for g in G if g["stock"]}; json.dump({k: v for k, v in TT.items() if k in keys}, open(tp, "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(dict(made_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"), warmup=warm, groups_ok=ok, alerts=alerts), open(a.out, "w", encoding="utf-8"), ensure_ascii=False)
     print(f"groups_ok={ok}/{len(G)} new={tot_new} alerts={len(alerts)} warmup={warm}")
 if __name__ == "__main__":
