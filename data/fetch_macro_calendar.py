@@ -23,8 +23,9 @@ for u in pages:
                     if mm and dd: fomc.add(f"{y}-{mm:02d}-{int(dd[-1]):02d}")
         else:
             y = int(re.search(r"(\d{4})", u.rsplit("/", 1)[1]).group(1))
-            for m, d1, d2 in re.findall(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:-(\d{1,2}))?\s+Meeting", h):
-                fomc.add(f"{y}-{MON[m]:02d}-{int(d2 or d1):02d}")
+            MN = "January|February|March|April|May|June|July|August|September|October|November|December"
+            for m, d1, m2, d2 in re.findall(rf"({MN})\s+(\d{{1,2}})(?:\s*[-–]\s*(?:({MN})\s+)?(\d{{1,2}}))?\s*(?:\(.*?\)\s*)?Meeting", h):
+                fomc.add(f"{y}-{MON[m2 or m]:02d}-{int(d2 or d1):02d}")
         probe[u] = dict(ok=True, added=len(fomc) - n0)
     except Exception as e: probe[u] = dict(ok=False, err=str(e)[:200])
 json.dump(sorted(fomc), open(f"{out}/fomc.json", "w"))
