@@ -1,0 +1,23 @@
+name: polymarket
+# Polymarket 預測市場機率歷史（公開資料、免金鑰）：每個平日台灣 21:40 抓一次，存回私人庫 extrahist 分支 hist/polymarket.csv。
+on:
+  workflow_dispatch: {}
+  schedule: [{cron: '40 13 * * 1-5'}]
+permissions: {contents: read}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python data/fetch_polymarket.py --out out/poly
+      - env: {T: '${{ secrets.MODEL_REPO_TOKEN }}'}
+        run: |
+          echo "::add-mask::$T"
+          git clone -q --depth 1 -b extrahist "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git" priv
+          cd priv; mkdir -p hist; cp ../out/poly/polymarket.csv hist/
+          git config user.name poly-bot; git config user.email bot@users.noreply.github.com
+          git add -A; git commit -qm "Polymarket 機率 $(date -u +%F)" || echo 無新增
+          git push -q origin HEAD:extrahist
