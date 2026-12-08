@@ -1,0 +1,17 @@
+name: macro-cal
+# 公開總經事件日曆歷史（FOMC 決議日、美國 CPI 公布日、2 年期美債殖利率），存在本庫 data/macro/。只含公開資料。
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python data/fetch_macro_calendar.py data/macro
+      - run: |
+          git config user.name macro-bot; git config user.email bot@users.noreply.github.com
+          git add data/macro; git commit -qm "總經事件日曆 $(date -u +%F)" || echo 無變化
+          git pull -q --rebase origin main; git push -q origin HEAD:main
