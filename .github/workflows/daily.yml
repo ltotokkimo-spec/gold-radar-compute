@@ -27,6 +27,17 @@ jobs:
           YM=$(date -u -d '+8 hours' +%Y%m); PM=$(date -u -d '+8 hours -1 month' +%Y%m)
           rm -f data/raw/exdiv/${YM}.* data/raw/rev/${YM}.* data/raw/rev/${PM}.*
           for d in 0 1 2 3 4; do rm -f data/raw/news/$(date -u -d "+8 hours -$d days" +%Y%m%d).json.gz; done
+          # 收盤前抓到會被存成「休市」空檔並被快取擋住；最近 4 天的休市空檔每次都清掉重抓（真休市日重抓仍是休市，只多幾個請求）
+          python - "$S4" <<'PY'
+          import glob, gzip, json, sys
+          for f in glob.glob("data/raw/20*/*.json.gz"):
+              try:
+                  j = json.load(gzip.open(f, "rt", encoding="utf-8"))
+              except Exception:
+                  continue
+              if isinstance(j, dict) and j.get("holiday") and str(j.get("date", "")) >= sys.argv[1]:
+                  import os; os.remove(f); print("清掉休市快取", f)
+          PY
           python -m data.fetch_daily --start "$S" --end "$E" --budget-min 25 --cache data/raw || true
           python -m data.fetch_exdiv --start "$(date -u -d '+8 hours' +%Y-%m-01)" --end "$E" --budget-min 10 --cache data/raw/exdiv || true
           python -m data.fetch_rev --start "$(date -u -d '+8 hours -1 month' +%Y-%m-01)" --end "$E" --budget-min 10 --cache data/raw/rev || true
