@@ -31,13 +31,29 @@ def parse(txt):
     return o[~o.fut.isin(["TXF", "MXF", "TEF", "TFF", "XIF", "GTF", "G2F", "E4F", "ZEF", "ZFF", "ZTF", "SPF", "UDF", "UNF", "BTF", "TJF", "RHF", "RTF", "XAF", "XBF", "XEF", "XJF", "GDF", "TGF", "BRF", "SOF", "SHF", "F1F", "M1F"])]
 
 
-def stkmap():
-    h = urllib.request.urlopen(urllib.request.Request("https://www.taifex.com.tw/cht/2/stockLists", headers=UA), timeout=60).read().decode("utf-8", "replace")
+def stkmap(debug=False):
     m = {}
-    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S):
-        tds = [re.sub(r"<[^>]+>|&nbsp;", "", t).strip() for t in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-        fut = next((t for t in tds if re.fullmatch(r"[A-Z]{2}F", t)), None); sec = next((t for t in tds if re.fullmatch(r"\d{4}[A-Z]?", t)), None)
-        if fut and sec: m[fut] = sec
+    try:                                                                       # 期交所 OpenAPI：找含股票期貨保證金／契約清單的端點
+        sw = json.loads(urllib.request.urlopen(urllib.request.Request("https://openapi.taifex.com.tw/swagger.json", headers=UA), timeout=60).read().decode())
+        paths = [p for p in sw.get("paths", {}) if re.search(r"(?i)margin|ssf|stockfutures|single", p)]
+        if debug: print("OpenAPI 候選", paths)
+        for p in paths:
+            try: rows = json.loads(urllib.request.urlopen(urllib.request.Request("https://openapi.taifex.com.tw/v1" + p, headers=UA), timeout=60).read().decode())
+            except Exception: continue
+            for r in rows if isinstance(rows, list) else []:
+                vals = [str(v).strip() for v in r.values()]
+                fut = next((v for v in vals if re.fullmatch(r"[A-Z]{2}F", v)), None); sec = next((v for v in vals if re.fullmatch(r"\d{4}[A-Z]?", v)), None)
+                if fut and sec: m.setdefault(fut, sec)
+            if debug and rows: print(p, str(rows[0])[:200])
+    except Exception as e:
+        if debug: print("OpenAPI 失敗", e)
+    if not m:
+        h = urllib.request.urlopen(urllib.request.Request("https://www.taifex.com.tw/cht/2/stockLists", headers=UA), timeout=60).read().decode("utf-8", "replace")
+        if debug: i = h.find("2330"); print("stockLists 片段", re.sub(r"\s+", " ", h[max(0, i - 600):i + 300]))
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S):
+            tds = [re.sub(r"<[^>]+>|&nbsp;", "", t).strip() for t in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
+            fut = next((t for t in tds if re.fullmatch(r"[A-Z]{2}F", t)), None); sec = next((t for t in tds if re.fullmatch(r"\d{4}[A-Z]?", t)), None)
+            if fut and sec: m[fut] = sec
     return m
 
 
@@ -45,7 +61,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--probe"); ap.add_argument("--year", type=int); ap.add_argument("--map", action="store_true"); ap.add_argument("--out", default="out/fut")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     if a.probe:
-        d = date.fromisoformat(a.probe); t = post(d, d); print(t[:600]); o = parse(t); print(len(o), o.fut.nunique()); print(o.head()); print(json.dumps(dict(list(stkmap().items())[:10]))); return
+        d = date.fromisoformat(a.probe); t = post(d, d); print(t[:600]); o = parse(t); print(len(o), o.fut.nunique()); print(o.head()); mm = stkmap(True); print(len(mm), json.dumps(dict(list(mm.items())[:10]))); return
     if a.map:
         m = stkmap(); json.dump(m, open(f"{a.out}/stkfut_map.json", "w")); print("對照", len(m)); return
     parts, d = [], date(a.year, 1, 1); end = min(date(a.year, 12, 31), date.today())
