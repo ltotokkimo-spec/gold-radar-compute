@@ -1,0 +1,42 @@
+{
+ "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm": {
+  "ok": true,
+  "added": 55
+ },
+ "https://www.federalreserve.gov/monetarypolicy/fomchistorical2015.htm": {
+  "ok": true,
+  "added": 8
+ },
+ "https://www.federalreserve.gov/monetarypolicy/fomchistorical2016.htm": {
+  "ok": true,
+  "added": 8
+ },
+ "https://www.federalreserve.gov/monetarypolicy/fomchistorical2017.htm": {
+  "ok": true,
+  "added": 6
+ },
+ "https://www.federalreserve.gov/monetarypolicy/fomchistorical2018.htm": {
+  "ok": true,
+  "added": 7
+ },
+ "https://www.federalreserve.gov/monetarypolicy/fomchistorical2019.htm": {
+  "ok": true,
+  "added": 8
+ },
+ "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm": {
+  "ok": true,
+  "added": 7
+ },
+ "https://www.bls.gov/bls/news-release/cpi.htm": {
+  "ok": false,
+  "err": "HTTP Error 403: Forbidden"
+ },
+ "https://www.bls.gov/schedule/news_release/cpi.htm": {
+  "ok": false,
+  "err": "HTTP Error 403: Forbidden"
+ },
+ "fred_dgs2": {
+  "ok": false,
+  "err": "The read operation timed out"
+ }
+}
