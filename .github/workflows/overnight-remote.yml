@@ -1,0 +1,29 @@
+name: overnight-remote
+# 美股夜間風險與風險溫度計改在公開庫執行（不計額度），結果推回私人庫；輸出靜默。台灣週一到週五 06:35。
+on:
+  schedule:
+    - cron: '35 22 * * 0-4'
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: overnight-remote, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 執行並存回私人庫
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          git clone -q --depth 1 -b main "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git" m >/dev/null 2>&1 || { echo "取不到私人庫"; exit 1; }
+          cd m
+          python tools/overnight_risk.py >/dev/null 2>&1; a=$?
+          pip install -q pandas numpy >/dev/null 2>&1; python tools/risk_score.py >/dev/null 2>&1; b=$?
+          git config user.name overnight-bot; git config user.email noreply@github.com
+          git add state/overnight state/overnight_latest.json state/line-notify.json state/risk_score
+          git diff --cached --quiet && exit $a
+          git commit -qm "美股夜間風險（公開庫執行）$(date -u +%F)" >/dev/null 2>&1
+          for i in 1 2 3; do git pull -q --rebase origin main >/dev/null 2>&1; git push -q origin HEAD:main >/dev/null 2>&1 && exit $a; sleep 5; done
+          exit 1
