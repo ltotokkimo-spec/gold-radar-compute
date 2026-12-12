@@ -30,7 +30,8 @@ jobs:
           pip install -q -r requirements.txt >/dev/null 2>&1 || { echo "安裝失敗"; exit 1; }
           mkdir -p data/raw && cp -r databranch/data/raw/. data/raw/
           : > ../status.txt
-          r() { n=$1; shift; "$@" >/dev/null 2>&1; echo "$n $?" >> ../status.txt; }
+          set +e
+          r() { n=$1; shift; "$@" >/dev/null 2>&1; echo "$n $?" >> ../status.txt; return 0; }
           r activeetf python tools/archive_activeetf.py
           r predict python tools/forward_predict.py data/raw state/forward
           r eval python tools/forward_eval.py data/raw state/forward docs/forward-report.md
