@@ -1,0 +1,66 @@
+name: forward-remote
+# 前瞻驗證改在公開庫執行（公開庫 Actions 不計額度）。私人庫程式與資料只在這台機器暫存，
+# 所有輸出一律導到 /dev/null，不在公開執行紀錄留下任何內容；結果只推回私人庫，成功／失敗另寫入私人庫狀態檔。
+on:
+  schedule:
+    - cron: '50 11 * * 1-5'
+    - cron: '50 14 * * 1-5'
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: forward-remote, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 取回私人庫
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          U="https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git"
+          git clone -q --depth 1 -b main "$U" m >/dev/null 2>&1 || { echo "取不到私人庫"; exit 1; }
+          git clone -q --depth 1 -b data "$U" m/databranch >/dev/null 2>&1 || { echo "取不到資料分支"; exit 1; }
+          git clone -q --depth 1 -b extrahist "$U" m/xh >/dev/null 2>&1 || { echo "取不到 extrahist"; exit 1; }
+      - name: 執行（輸出全部靜默）
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cd m
+          pip install -q -r requirements.txt >/dev/null 2>&1 || { echo "安裝失敗"; exit 1; }
+          mkdir -p data/raw && cp -r databranch/data/raw/. data/raw/
+          : > ../status.txt
+          r() { n=$1; shift; "$@" >/dev/null 2>&1; echo "$n $?" >> ../status.txt; }
+          r activeetf python tools/archive_activeetf.py
+          r predict python tools/forward_predict.py data/raw state/forward
+          r eval python tools/forward_eval.py data/raw state/forward docs/forward-report.md
+          r turn python tools/forward_turn.py data/raw state/forward_turn docs/forward-turn.md
+          r real env SECTOR=1 FWD=1 python tools/run_real.py data/raw out/real_fwd
+          r regime python tools/regime_alert.py state/forward_turn
+          r watch python tools/update_watch.py data/raw
+          r signal python tools/signal_eval.py data/raw
+          r shap python tools/shap_explain.py data/raw
+          r chip python tools/chip_update.py
+          r consensus python tools/forward_consensus.py data/raw xh/hist
+          r ctrack python tools/consensus_track.py data/raw
+          r rtrack python tools/real_track.py data/raw
+          r sizing python tools/make_sizing.py data/raw state/watch/sizing.json
+          r risk python tools/risk_track.py data/raw
+          r poly python tools/poly_track.py data/raw xh/hist/polymarket.csv
+          r views python tools/make_model_views.py data/raw state/watch/model-views.json
+          r insights python tools/make_insights.py data/raw state/watch/insights.json
+          r llm python tools/llm_eval.py data/raw
+          r holdings python tools/holdings_watch.py data/raw
+          r scorecard python tools/model_scorecard.py data/raw
+      - name: 存回私人庫 main
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          cd m
+          { echo "更新 $(date -u +%FT%TZ)"; cat ../status.txt; } > state/remote_status.txt
+          git config user.name forward-bot; git config user.email noreply@github.com
+          git add -A state docs
+          git diff --cached --quiet && exit 0
+          git commit -qm "前瞻驗證（公開庫執行）：更新名單與結算 $(date -u +%F)" >/dev/null 2>&1
+          for i in 1 2 3; do git pull -q --rebase origin main >/dev/null 2>&1; git push -q origin HEAD:main >/dev/null 2>&1 && exit 0; sleep 5; done
+          echo "推送失敗"; exit 1
