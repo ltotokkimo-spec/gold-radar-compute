@@ -53,6 +53,7 @@ jobs:
           r llm python tools/llm_eval.py data/raw
           r holdings python tools/holdings_watch.py data/raw
           r scorecard python tools/model_scorecard.py data/raw
+          r overview python tools/make_overview.py
       - name: 存回私人庫 main
         env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
         run: |
