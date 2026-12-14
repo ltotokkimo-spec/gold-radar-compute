@@ -46,6 +46,7 @@ jobs:
           r ctrack python tools/consensus_track.py data/raw
           r appvote python tools/appvote_track.py data/raw
           r disposal python tools/disposal_track.py data/raw
+          r nextday python tools/nextday_track.py data/raw
           r rtrack python tools/real_track.py data/raw
           r sizing python tools/make_sizing.py data/raw state/watch/sizing.json
           r risk python tools/risk_track.py data/raw
