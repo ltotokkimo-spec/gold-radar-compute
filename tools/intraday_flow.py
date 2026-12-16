@@ -130,11 +130,32 @@ def main():
         out = sorted([r for r in rows if r["int_delta"] < 0], key=lambda r: r["int_delta"])[:5]
         i5 = sorted([r for r in rows if r["d5_delta"] > 0], key=lambda r: -r["d5_delta"])[:5]; o5 = sorted([r for r in rows if r["d5_delta"] < 0], key=lambda r: r["d5_delta"])[:5]
         pick = lambda L, k: [{"name": r["name"], "delta": r[k], "chg_med": r["chg_med"], "stocks": r["now_stocks"] if k == "int_delta" else r["stocks"][:4]} for r in L]
-        head = (f"資金從 {'、'.join(r['name'] for r in out[:2])} 轉向 {'、'.join(r['name'] for r in inn[:2])}" if inn and out else "目前沒有明顯的資金轉向")
+        if inn and out: head = f"資金從 {'、'.join(r['name'] for r in out[:2])} 轉向 {'、'.join(r['name'] for r in inn[:2])}"
+        elif i5 and o5: head = f"和近 5 日比：資金從 {'、'.join(r['name'] for r in o5[:2])} 轉向 {'、'.join(r['name'] for r in i5[:2])}"
+        else: head = "目前沒有明顯的資金轉向"
         return {"headline": head, "now_in": pick(inn, "int_delta"), "now_out": pick(out, "int_delta"), "d5_in": pick(i5, "d5_delta"), "d5_out": pick(o5, "d5_delta")}
     mins = None
     if snaps:
         h0, m0 = map(int, snaps[-1]["t"].split(":")); h1, m1 = map(int, hm.split(":")); mins = (h1 * 60 + m1) - (h0 * 60 + m0)
+    # 收盤後再跑（上一筆已在 13:31 之後）或這段成交太少（<0.3%）時，「最近一段」沒有意義：沿用上一份盤中結果的最近一段數字
+    stale = bool(snaps) and (snaps[-1]["t"] >= "13:31" or itot < 0.003 * tot)
+    old_res = None
+    if stale:
+        try: old_res = json.load(open(os.path.join(a.state, "app", "intraday.json"), encoding="utf-8"))
+        except Exception: old_res = None
+        if old_res and old_res.get("date") == qday:
+            for kind, rows in views.items():
+                o = {r["name"]: r for r in old_res["views"].get(kind, [])}
+                for r in rows:
+                    if r["name"] in o:
+                        for k in ("int_share", "int_delta", "now_stocks"): r[k] = o[r["name"]].get(k)
+                    else: r["int_delta"] = 0
+            mins = old_res.get("interval_min")
+        else:
+            old_res = None
+            for rows in views.values():
+                for r in rows: r["int_delta"] = 0; r["now_stocks"] = []; r["int_share"] = r["share"]
+            mins = None
     up_n = sum(1 for v in info.values() if v["chg"] > 0); dn_n = sum(1 for v in info.values() if v["chg"] < 0)
     res = {"updated": now.strftime("%Y-%m-%d %H:%M"), "date": qday, "session": "收盤" if closed else "盤中", "interval_min": mins, "base_day": base_day,
            "market": {"value_e8": round(tot / 1e8), "avg20_e8": round(avg_total / 1e8), "up": up_n, "down": dn_n, "tracked": len(info)},
