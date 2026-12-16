@@ -33,19 +33,22 @@ def load_base(raw, companies, themes):
             if i in IND: ind[c] = IND[i]
     d20 = days[-20:]
     th = json.load(open(themes, encoding="utf-8"))["themes"]
+    th = {k: (v if isinstance(v, dict) else {"core": v, "related": []}) for k, v in th.items()}
+    allth = {k: set(v["core"]) | set(v["related"]) for k, v in th.items()}
     stocks = {}
     for c, m in mkt.items():
         v = [val.get(c, {}).get(d, 0) for d in d20]
         avg = sum(v) / len(d20) if d20 else 0
-        if avg < MIN_AVG and not any(c in s for s in th.values()): continue
+        if avg < MIN_AVG and not any(c in s for s in allth.values()): continue
         if c not in name: continue
-        stocks[c] = {"name": name[c], "mkt": m, "avg": avg, "ind": ind.get(c), "themes": [k for k, s in th.items() if c in s],
+        stocks[c] = {"name": name[c], "mkt": m, "avg": avg, "ind": ind.get(c), "themes": [k for k, s in th.items() if c in s["core"]],
                      "vals": v, "c5": [close.get(c, {}).get(d) for d in days[-6:]]}
     groups = {"industry": {}, "theme": {}}
     for c, s in stocks.items():
         if s["ind"]: groups["industry"].setdefault(s["ind"], []).append(c)
         for t in s["themes"]: groups["theme"].setdefault(t, []).append(c)
     groups["industry"] = {k: v for k, v in groups["industry"].items() if len(v) >= MIN_GROUP}
+    related = {k: [c for c in v["related"] if c in stocks] for k, v in th.items()}
     tot = [sum(s["vals"][i] for s in stocks.values()) or 1 for i in range(len(d20))]
     gstat = {}
     for kind, G in groups.items():
@@ -53,7 +56,7 @@ def load_base(raw, companies, themes):
             sh = [sum(stocks[c]["vals"][i] for c in cs) / tot[i] for i in range(len(d20))]
             r5 = [s["c5"][-1] / s["c5"][0] - 1 for s in (stocks[c] for c in cs) if s["c5"][0] and s["c5"][-1]]
             gstat[(kind, g)] = {"normal": sum(sh) / len(sh), "share5": sum(sh[-5:]) / 5, "ret5": statistics.median(r5) if r5 else None}
-    return stocks, groups, gstat, sum(tot) / len(tot), days[-1] if days else None
+    return stocks, groups, gstat, sum(tot) / len(tot), days[-1] if days else None, related
 
 
 def fetch(stocks):
@@ -81,7 +84,7 @@ def num(x):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--raw"); ap.add_argument("--companies"); ap.add_argument("--themes"); ap.add_argument("--state"); ap.add_argument("--force", action="store_true")
     a = ap.parse_args(); now = dt.datetime.now(TZ); today = now.strftime("%Y%m%d")
-    stocks, groups, gstat, avg_total, base_day = load_base(a.raw, a.companies, a.themes)
+    stocks, groups, gstat, avg_total, base_day, related = load_base(a.raw, a.companies, a.themes)
     q = fetch(stocks); print("追蹤", len(stocks), "檔，取得", len(q), "檔報價")
     dates = [m.get("d") for m in q.values() if m.get("d")]
     if not dates: print("沒有取得報價"); sys.exit(1)
@@ -105,7 +108,7 @@ def main():
             px = [p for p in (num(m.get("o")), num(m.get("h")), num(m.get("l")), z) if p]; dv = vol * 1000 * sum(px) / len(px); iv = dv
         cur[c] = [z, vol, dv]; info[c] = {"chg": z / y - 1, "iv": iv, "dv": dv, "z": z}
     tot = sum(v["dv"] for v in info.values()) or 1; itot = sum(v["iv"] for v in info.values()) or 1
-    def stock_row(c): return {"code": c, "name": stocks[c]["name"], "price": info[c]["z"], "chg": round(info[c]["chg"] * 100, 2), "value_e8": round(info[c]["dv"] / 1e8, 2)}
+    def stock_row(c, core=True): return {"code": c, "name": stocks[c]["name"], "price": info[c]["z"], "chg": round(info[c]["chg"] * 100, 2), "value_e8": round(info[c]["dv"] / 1e8, 2), "core": core}
     views = {}
     for kind, G in groups.items():
         rows = []
@@ -123,6 +126,7 @@ def main():
                          "heat": round((ratio or 0) * (up - dn), 2), "int_share": round(int_share * 100, 2), "int_delta": round((int_share - prev_share) * 100, 2),
                          "d5_delta": round((share - st["share5"]) * 100, 2), "ret5": round(st["ret5"] * 100, 2) if st["ret5"] is not None else None,
                          "stocks": [stock_row(c) for c in sorted(cs, key=lambda c: -info[c]["dv"])[:6]],
+                         "related": [stock_row(c, False) for c in sorted([c for c in related.get(g, []) if c in info], key=lambda c: -info[c]["dv"])[:4]] if kind == "theme" else [],
                          "now_stocks": [stock_row(c) for c in sorted(cs, key=lambda c: -info[c]["iv"])[:3]]})
         rows.sort(key=lambda r: -r["heat"]); views[kind] = rows
     def rot(rows):
@@ -164,6 +168,7 @@ def main():
                        "vol_ratio": "量能倍數＝這個族群今天占全市場成交金額的比重 ÷ 近 20 日平常比重。2 倍＝比平常多吸一倍的錢。",
                        "int_delta": "近一段時間的變化＝最近這一段（約 10～20 分鐘）族群占全市場成交比重，比今天稍早多幾個百分點；正＝資金正在流入。",
                        "d5_delta": "和近 5 日比＝今天成交比重 − 近 5 日平均比重（百分點）。",
+                       "core": "題材族群的熱度、量能、漲跌中位數只用「核心股」計算；一檔股票只當一個題材的核心。「相關股」（core=false）只列出參考，不計入族群數字，避免同一檔的行情重複灌進好幾個題材。",
                        "note": "盤中沒有公開的買賣方明細，這裡用即時成交量 × 價格推估成交金額、用漲跌判斷方向，是推估不是精確資金流；只做顯示與記錄，不是買賣訊號。"}}
     snaps.append({"t": hm, "s": cur, "g": {k: [[r["name"], r["share"], r["heat"], r["int_delta"], r["chg_med"]] for r in v] for k, v in views.items()}})
     with gzip.open(os.path.join(sd, hm_key + ".json.gz"), "wt", encoding="utf-8") as f: json.dump(snaps[-1], f, ensure_ascii=False, separators=(",", ":"))
