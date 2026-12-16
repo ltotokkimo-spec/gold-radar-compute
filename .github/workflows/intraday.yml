@@ -1,0 +1,42 @@
+name: intraday
+# 盤中資金流向：台灣 09:00～13:50 約每 10 分鐘抓即時報價，算族群資金集中度與輪動，結果存在本庫 intraday 分支（app/intraday.json 給 App 讀，snaps/ 為每次快照紀錄）
+on:
+  schedule:
+    - cron: '*/10 1-5 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      force: {description: "非交易時段也寫入（測試用）", default: "false"}
+permissions: {contents: write}
+concurrency: {group: intraday, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 取回近期日資料與公司產業別
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          R="https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git"
+          Y=$(date -u -d '+8 hours' +%Y); PY=$((Y-1))
+          git clone -q --depth 1 --filter=blob:none --sparse -b data "$R" priv >/dev/null 2>&1 && (cd priv && git sparse-checkout set data/raw/$Y data/raw/$PY >/dev/null 2>&1) || { echo "取不到資料分支"; exit 1; }
+          git clone -q --depth 1 --filter=blob:none --sparse -b main "$R" pm >/dev/null 2>&1 && (cd pm && git sparse-checkout set state/companies >/dev/null 2>&1) || { echo "取不到公司資料"; exit 1; }
+      - name: 取回盤中紀錄
+        run: |
+          git clone -q --depth 1 -b intraday "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" st 2>/dev/null || mkdir st
+          pip install -q requests
+      - name: 計算
+        run: |
+          F=""; [ "${{ github.event.inputs.force }}" = "true" ] && F="--force"
+          python tools/intraday_flow.py --raw priv/data/raw --companies pm/state/companies --themes data/intraday/themes.json --state st $F
+      - name: 存回 intraday 分支
+        run: |
+          # 只保留一個 commit（每次重建後強制推送），避免歷史越積越大；快照檔都在樹裡，不會遺失
+          cd st; [ -f app/intraday.json ] || { echo "無更新"; exit 0; }
+          rm -rf .git; git init -q -b intraday
+          git config user.name intraday-bot; git config user.email bot@users.noreply.github.com
+          git add -A; git commit -qm "盤中 $(date -u -d '+8 hours' '+%F %H:%M')"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:intraday
