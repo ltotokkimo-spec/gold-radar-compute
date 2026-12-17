@@ -6,12 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       force: {description: "非交易時段也寫入（測試用）", default: "false"}
+      loop: {description: "GitHub 排程沒觸發時的備援：本次執行內每 10 分鐘重跑到 13:40", default: "false"}
 permissions: {contents: write}
 concurrency: {group: intraday, cancel-in-progress: false}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: ${{ github.event.inputs.loop == 'true' && 300 || 12 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,15 +29,19 @@ jobs:
         run: |
           git clone -q --depth 1 -b intraday "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" st 2>/dev/null || mkdir st
           pip install -q requests
-      - name: 計算
+      - name: 計算並存回 intraday 分支
         run: |
           F=""; [ "${{ github.event.inputs.force }}" = "true" ] && F="--force"
-          python tools/intraday_flow.py --raw priv/data/raw --companies pm/state/companies --themes data/intraday/themes.json --state st $F
-      - name: 存回 intraday 分支
-        run: |
-          # 只保留一個 commit（每次重建後強制推送），避免歷史越積越大；快照檔都在樹裡，不會遺失
-          cd st; [ -f app/intraday.json ] || { echo "無更新"; exit 0; }
-          rm -rf .git; git init -q -b intraday
-          git config user.name intraday-bot; git config user.email bot@users.noreply.github.com
-          git add -A; git commit -qm "盤中 $(date -u -d '+8 hours' '+%F %H:%M')"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:intraday
+          once() {
+            python tools/intraday_flow.py --raw priv/data/raw --companies pm/state/companies --themes data/intraday/themes.json --state st $F || return 0
+            # 只保留一個 commit（每次重建後強制推送），避免歷史越積越大；快照檔都在樹裡，不會遺失
+            ( cd st; [ -f app/intraday.json ] || { echo "無更新"; exit 0; }
+              rm -rf .git; git init -q -b intraday
+              git config user.name intraday-bot; git config user.email bot@users.noreply.github.com
+              git add -A; git commit -qm "盤中 $(date -u -d '+8 hours' '+%F %H:%M')"
+              git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:intraday )
+          }
+          once
+          if [ "${{ github.event.inputs.loop }}" = "true" ]; then
+            while [ "$(date -u +%H%M)" -lt 0540 ]; do sleep 600; once; done
+          fi
