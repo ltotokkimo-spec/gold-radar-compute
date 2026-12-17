@@ -81,6 +81,23 @@ def num(x):
     except Exception: return None
 
 
+def first_pos(x):
+    """五檔字串（如 "3040.0_3035.0_"）中第一個 >0 的價格"""
+    for t in str(x or "").split("_"):
+        try:
+            v = float(t)
+            if v > 0: return v
+        except Exception: pass
+    return None
+
+
+def last_price(m):
+    """成交價 z 是 "-"（鎖漲跌停或這一刻沒成交）時：最佳買價（鎖漲停＝漲停價）→ 最佳賣價（鎖跌停＝跌停價）；都沒有回 None"""
+    z = num(m.get("z"))
+    if z and z > 0: return z
+    return first_pos(m.get("b")) or first_pos(m.get("a"))
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--raw"); ap.add_argument("--companies"); ap.add_argument("--themes"); ap.add_argument("--state"); ap.add_argument("--force", action="store_true")
     a = ap.parse_args(); now = dt.datetime.now(TZ); today = now.strftime("%Y%m%d")
@@ -99,7 +116,7 @@ def main():
     cur, info = {}, {}
     for c, m in q.items():
         if c not in stocks: continue
-        y = num(m.get("y")); z = num(m.get("z")) or (prev.get(c) or [None])[0] or num(m.get("b")) or num(m.get("a")) or y
+        y = num(m.get("y")); z = last_price(m) or (prev.get(c) or [None])[0] or y
         vol = num(m.get("v")) or 0
         if not z or not y: continue
         if c in prev and vol >= prev[c][1]:
