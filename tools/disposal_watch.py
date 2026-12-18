@@ -103,6 +103,35 @@ def add_tdays(D, n, hol):
     return d.strftime("%Y%m%d")
 
 
+_DAY = {}
+def day_rows(raw, d):
+    """某日（外資＋投信買超股數, 收盤, 成交值）"""
+    if d in _DAY: return _DAY[d]
+    out = {}
+    for mk in ("twse", "tpex"):
+        try:
+            q = json.load(gzip.open(os.path.join(raw, d[:4], f"{d}.{mk}_q.json.gz"), "rt", encoding="utf-8")).get("rows") or []
+            f = json.load(gzip.open(os.path.join(raw, d[:4], f"{d}.{mk}_f.json.gz"), "rt", encoding="utf-8")).get("rows") or []
+        except Exception: continue
+        ff = {r["code"]: (r.get("foreign") or 0) + (r.get("trust") or 0) for r in f}
+        for r in q: out[r["code"]] = (ff.get(r["code"], 0), r.get("close") or 0, r.get("value") or 0)
+    _DAY[d] = out; return out
+
+
+def ff_ratio(raw, days, code, d0, d1):
+    """d0～d1（含）外資＋投信買超金額占成交值；沒資料回 None"""
+    num = den = 0
+    for d in days:
+        if d0 <= d <= d1:
+            x = day_rows(raw, d).get(code)
+            if x: num += x[0] * x[1]; den += x[2]
+    return num / den if den > 0 else None
+
+
+HIST = ("歷史參考（2018～2026 共 3,500 多次處置，分段驗證過）：出關後 20 個交易日約 6 成落後大盤（中位數落後約 5～6%），"
+        "主要是漲多拉回；只是參考，不是買賣規則。")
+
+
 def countdown(days, nd, last_disp_pub):
     """nd: {日期: 款集合}；回傳 (m, 規則) — 還要再被注意 m 個營業日（假設之後每天都被注意且符合條件）"""
     D = days[-1]; start = last_disp_pub or "0"
@@ -149,12 +178,25 @@ def main():
     lastpub, active = {}, {}
     for mkt, c, n, pub, s, e, why in disp:
         lastpub[c] = max(lastpub.get(c, "0"), pub)
-        if s <= D <= e or s > D: active[c] = dict(name=n, market=mkt, start=s, end=e, reason=why)
+        if s <= D <= e or s > D: active[c] = dict(name=n, market=mkt, pub=pub, start=s, end=e, reason=why)
     hol = holidays(int(D[:4])) | holidays(int(D[:4]) + 1) if D[4:6] == "12" else holidays(int(D[:4]))
     stocks = {}
     for c, v in active.items():
         stocks[c] = dict(name=v["name"], market=v["market"], status="處置中" if v["start"] <= D else "即將處置", start=v["start"], end=v["end"], reason=v["reason"],
                          label=("處置中，" if v["start"] <= D else f"{int(v['start'][4:6])}/{int(v['start'][6:])} 起處置，") + f"{int(v['end'][4:6])}/{int(v['end'][6:])} 出關")
+        st = stocks[c]; notes_ = [HIST]
+        i_pub = max([k for k, d in enumerate(days) if d <= v.get("pub", v["start"])] or [0])
+        pre = ff_ratio(a.raw, days, c, days[max(0, i_pub - 4)], days[i_pub])
+        dur = ff_ratio(a.raw, days, c, v["start"], D) if v["start"] <= D else None
+        if pre is not None: st["ff_pre"] = round(pre, 3)
+        if dur is not None: st["ff_during"] = round(dur, 3)
+        if dur is not None and dur > 0.05:
+            notes_.append("處置期間外資＋投信持續買超：歷史上這類出關後表現更差（比期間法人賣超的再差約 6～7%），快出關時要小心法人賣出。")
+        elif dur is not None and dur < -0.05:
+            notes_.append("處置期間外資＋投信在賣：歷史上這類出關後反而較不弱。")
+        if st["status"] == "即將處置" and pre is not None and pre > 0.05:
+            notes_.append("處置前外資＋投信買超：歷史上處置期間上漲比例較高（近幾年較明顯，較早年份不明顯）。")
+        st["history"] = "".join(notes_)
     for c, nd in N.items():
         if c in stocks or not re.fullmatch(r"\d{4}[A-Z]?", c): continue
         if max(nd) < days[max(0, len(days) - 30)]: continue
