@@ -1,0 +1,18 @@
+name: us-model-hist
+# 研究用：下載 App 美股範圍日線（公開行情），存進 us-hist 分支
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python tools/us_model.py fetch --out out/ushist --start 2005
+      - run: |
+          cd out && git init -q -b us-hist && git config user.name us-bot && git config user.email bot@users.noreply.github.com
+          git add ushist && git commit -qm "美股範圍日線（公開行情）"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" us-hist
