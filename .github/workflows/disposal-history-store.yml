@@ -1,0 +1,18 @@
+name: disposal-history-store
+# 研究用：把 disposal-history 下載的公開公告 artifact 收進 disposal-hist 分支（只有交易所公開資料）
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "disposal-history 的 run id", required: true}
+permissions: {contents: write, actions: read}
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {run-id: "${{ github.event.inputs.run_id }}", github-token: "${{ github.token }}", path: art, pattern: "disposal-history-*", merge-multiple: true}
+      - run: |
+          mkdir -p out/hist && cp art/*.json out/hist/ && gzip -9 out/hist/*.json && ls out/hist | wc -l && du -sh out/hist
+          cd out && git init -q -b disposal-hist && git config user.name disposal-bot && git config user.email bot@users.noreply.github.com
+          git add hist && git commit -qm "處置／注意歷史公告（公開資料）"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" disposal-hist
