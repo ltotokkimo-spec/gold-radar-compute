@@ -85,6 +85,24 @@ def trading_days(raw):
     return out
 
 
+def holidays(year):
+    """證交所休市日（抓不到就只排除週末）"""
+    try:
+        j = get(f"https://www.twse.com.tw/rwd/zh/holidaySchedule/holidaySchedule?queryYear={year - 1911}&response=json")
+        return {roc2ad(r[0]) or str(r[0]).replace("-", "") for r in j.get("data", [])}
+    except Exception:
+        return set()
+
+
+def add_tdays(D, n, hol):
+    """D 之後第 n 個交易日（排除週末與休市日）"""
+    d = datetime.strptime(D, "%Y%m%d").date(); k = 0
+    while k < n:
+        d += timedelta(days=1)
+        if d.weekday() < 5 and d.strftime("%Y%m%d") not in hol: k += 1
+    return d.strftime("%Y%m%d")
+
+
 def countdown(days, nd, last_disp_pub):
     """nd: {日期: 款集合}；回傳 (m, 規則) — 還要再被注意 m 個營業日（假設之後每天都被注意且符合條件）"""
     D = days[-1]; start = last_disp_pub or "0"
@@ -132,6 +150,7 @@ def main():
     for mkt, c, n, pub, s, e, why in disp:
         lastpub[c] = max(lastpub.get(c, "0"), pub)
         if s <= D <= e or s > D: active[c] = dict(name=n, market=mkt, start=s, end=e, reason=why)
+    hol = holidays(int(D[:4])) | holidays(int(D[:4]) + 1) if D[4:6] == "12" else holidays(int(D[:4]))
     stocks = {}
     for c, v in active.items():
         stocks[c] = dict(name=v["name"], status="處置中" if v["start"] <= D else "即將處置", start=v["start"], end=v["end"], reason=v["reason"],
@@ -141,8 +160,9 @@ def main():
         if max(nd) < days[max(0, len(days) - 30)]: continue
         m, rule = countdown(days, nd, lastpub.get(c))
         if m <= 2 or (m == 3 and D in nd):   # 4 日以上只標當天剛被注意的，避免把近期有過注意的都列進來
-            stocks[c] = dict(name=name[c], status="注意", days_min=m + 1, need_more=m, rule=rule,
-                             label=f"最快 {m + 1} 日後進入處置", noticed_today=D in nd)
+            dm = add_tdays(D, m + 1, hol)
+            stocks[c] = dict(name=name[c], status="注意", days_min=m + 1, need_more=m, rule=rule, date_min=dm,
+                             label=f"最快 {m + 1} 日後（{int(dm[4:6])}/{int(dm[6:])} 起）進處置", noticed_today=D in nd)
     out = dict(version=1, asOf=D, updated=(datetime.now(timezone.utc) + timedelta(hours=8)).strftime("%Y-%m-%d %H:%M"),
                rule="依證交所／櫃買中心「公布注意」紀錄估計：連續 3 日（第一款）、連續 5 日、10 日內 6 次、30 日內 12 次（第一～八款）；處置公告後重新計算。最快 N 日＝之後每天都被注意時，第 N 個交易日開始處置。",
                caveat="估計值、未計豁免條件，只是提醒、不是買賣規則；以交易所公告為準",
