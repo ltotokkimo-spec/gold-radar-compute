@@ -26,8 +26,27 @@ def twii():
     raise err
 
 
+def twse_recent():
+    """證交所每日市場成交資訊（本月＋上月）的加權指數收盤，補 Yahoo 還沒進來的日子"""
+    out = {}
+    t = datetime.now(timezone.utc) + timedelta(hours=8)
+    for m in (t.replace(day=1) - timedelta(days=1), t):
+        try:
+            u = f"https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={m.strftime('%Y%m')}01&response=json"
+            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60) as r:
+                j = json.loads(r.read().decode())
+            F = j.get("fields") or []; i = next(k for k, f in enumerate(F) if "加權" in f)
+            for row in j.get("data") or []:
+                y, mm, dd = str(row[0]).split("/"); out[f"{int(y) + 1911}{int(mm):02d}{int(dd):02d}"] = float(str(row[i]).replace(",", ""))
+        except Exception as e:
+            print("TWSE 指數補資料失敗", type(e).__name__, e)
+    return out
+
+
 def index_position(out):
-    rows = twii(); d, c = rows[-1][0], [x[1] for x in rows]
+    rows = twii(); last = rows[-1][0]
+    rows += sorted((d, v) for d, v in twse_recent().items() if d > last)
+    d, c = rows[-1][0], [x[1] for x in rows]
     if len(c) < 240: raise RuntimeError("資料不足")
     def ma(n): return sum(c[-n:]) / n
     lv = [("月線", ma(20)), ("季線", ma(60)), ("半年線", ma(120)), ("年線", ma(240)), ("60日前高", max(c[-61:-1]))]
