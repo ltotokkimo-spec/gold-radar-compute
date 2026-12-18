@@ -17,9 +17,9 @@ UA = {"User-Agent": "Mozilla/5.0"}
 
 
 def get(url):
-    for i in range(3):
+    for i in range(5):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception as e:
             err = e; time.sleep(3 + 5 * i)
@@ -153,7 +153,7 @@ def main():
     hol = holidays(int(D[:4])) | holidays(int(D[:4]) + 1) if D[4:6] == "12" else holidays(int(D[:4]))
     stocks = {}
     for c, v in active.items():
-        stocks[c] = dict(name=v["name"], status="處置中" if v["start"] <= D else "即將處置", start=v["start"], end=v["end"], reason=v["reason"],
+        stocks[c] = dict(name=v["name"], market=v["market"], status="處置中" if v["start"] <= D else "即將處置", start=v["start"], end=v["end"], reason=v["reason"],
                          label=("處置中，" if v["start"] <= D else f"{int(v['start'][4:6])}/{int(v['start'][6:])} 起處置，") + f"{int(v['end'][4:6])}/{int(v['end'][6:])} 出關")
     for c, nd in N.items():
         if c in stocks or not re.fullmatch(r"\d{4}[A-Z]?", c): continue
@@ -161,8 +161,16 @@ def main():
         m, rule = countdown(days, nd, lastpub.get(c))
         if m <= 2 or (m == 3 and D in nd):   # 4 日以上只標當天剛被注意的，避免把近期有過注意的都列進來
             dm = add_tdays(D, m + 1, hol)
-            stocks[c] = dict(name=name[c], status="注意", days_min=m + 1, need_more=m, rule=rule, date_min=dm,
+            stocks[c] = dict(name=name[c], market=mk[c], status="注意", days_min=m + 1, need_more=m, rule=rule, date_min=dm,
                              label=f"最快 {m + 1} 日後（{int(dm[4:6])}/{int(dm[6:])} 起）進處置", noticed_today=D in nd)
+    # 某市場這次抓失敗：沿用上一版該市場的標示，避免整批消失
+    bad = {e.split(":")[0] for e in errs}
+    if bad and os.path.exists(a.out):
+        try:
+            old = json.load(open(a.out, encoding="utf-8")).get("stocks", {})
+            for c, v in old.items():
+                if v.get("market") in bad and c not in stocks: stocks[c] = dict(v, stale=True)
+        except Exception: pass
     out = dict(version=1, asOf=D, updated=(datetime.now(timezone.utc) + timedelta(hours=8)).strftime("%Y-%m-%d %H:%M"),
                rule="依證交所／櫃買中心「公布注意」紀錄估計：連續 3 日（第一款）、連續 5 日、10 日內 6 次、30 日內 12 次（第一～八款）；處置公告後重新計算。最快 N 日＝之後每天都被注意時，第 N 個交易日開始處置。",
                caveat="估計值、未計豁免條件，只是提醒、不是買賣規則；以交易所公告為準",
