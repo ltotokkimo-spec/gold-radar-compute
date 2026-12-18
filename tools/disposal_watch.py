@@ -196,7 +196,7 @@ def main():
             notes_.append("處置期間外資＋投信在賣：歷史上這類出關後反而較不弱。")
         if st["status"] == "即將處置" and pre is not None and pre > 0.05:
             notes_.append("處置前外資＋投信買超：歷史上處置期間上漲比例較高（近幾年較明顯，較早年份不明顯）。")
-        st["history"] = "".join(notes_)
+        if re.fullmatch(r"\d{4}", c): st["history"] = "".join(notes_)
     for c, nd in N.items():
         if c in stocks or not re.fullmatch(r"\d{4}[A-Z]?", c): continue
         if max(nd) < days[max(0, len(days) - 30)]: continue
