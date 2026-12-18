@@ -10,7 +10,7 @@ BENCH = "SPY"
 UA = "Mozilla/5.0 (compatible; gold-radar-model/1.0)"
 
 
-def ysym(s): return s.replace(".", "-")
+def ysym(s): return s if s.startswith("^") else s.replace(".", "-")
 
 
 def fetch_one(sym, start):
@@ -32,7 +32,7 @@ def fetch_one(sym, start):
 
 def fetch(a):
     os.makedirs(a.out, exist_ok=True); bad = []
-    for s in [BENCH] + STOCKS + ETFS:
+    for s in (a.syms.split(",") if a.syms else [BENCH] + STOCKS + ETFS):
         try:
             rows = fetch_one(s, a.start)
             json.dump(dict(symbol=s, cols=["date", "adjclose", "close", "volume"], rows=rows), open(os.path.join(a.out, f"{s}.json"), "w"))
@@ -45,7 +45,7 @@ def fetch(a):
 
 def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd")
-    f = sp.add_parser("fetch"); f.add_argument("--out", default="ushist"); f.add_argument("--start", type=int, default=2005)
+    f = sp.add_parser("fetch"); f.add_argument("--out", default="ushist"); f.add_argument("--start", type=int, default=2005); f.add_argument("--syms", default="")
     a = ap.parse_args()
     if a.cmd == "fetch": fetch(a)
 
