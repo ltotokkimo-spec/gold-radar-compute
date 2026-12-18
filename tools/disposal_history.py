@@ -17,9 +17,9 @@ def get(url):
     raise err
 
 
-def months(y0):
+def months(y0, y1=9999):
     t = date.today(); y, m = y0, 1
-    while (y, m) <= (t.year, t.month):
+    while (y, m) <= (t.year, t.month) and y <= y1:
         nxt = (y + (m == 12), m % 12 + 1)
         last = (date(*nxt, 1) - date(y, m, 1)).days
         yield y, m, last
@@ -27,9 +27,9 @@ def months(y0):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--from", dest="y0", type=int, default=2018); ap.add_argument("--out", default="hist")
+    ap = argparse.ArgumentParser(); ap.add_argument("--from", dest="y0", type=int, default=2018); ap.add_argument("--to", dest="y1", type=int, default=9999); ap.add_argument("--out", default="hist")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); bad = []
-    for y, m, last in months(a.y0):
+    for y, m, last in months(a.y0, a.y1):
         jobs = {
             "tpex_attention": f"https://www.tpex.org.tw/www/zh-tw/bulletin/attention?startDate={y}/{m:02d}/01&endDate={y}/{m:02d}/{last}&response=json",
             "tpex_disposal": f"https://www.tpex.org.tw/www/zh-tw/bulletin/disposal?startDate={y}/{m:02d}/01&endDate={y}/{m:02d}/{last}&response=json",

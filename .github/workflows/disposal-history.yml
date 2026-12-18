@@ -1,18 +1,20 @@
 name: disposal-history
-# 研究用：下載多年「公布注意」與「處置」公告原始資料，存成 artifact（不寫回庫）
+# 研究用：下載多年「公布注意」與「處置」公告原始資料，每年一個平行工作，存成 artifact（不寫回庫）
 on:
   workflow_dispatch:
-    inputs:
-      from: {description: "起始年", default: "2018"}
 permissions: {contents: read}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {year: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: python tools/disposal_history.py --from ${{ github.event.inputs.from }} --out hist
+      - run: timeout 105m python tools/disposal_history.py --from ${{ matrix.year }} --to ${{ matrix.year }} --out hist || true
       - uses: actions/upload-artifact@v4
-        with: {name: disposal-history, path: hist, retention-days: 7}
+        if: always()
+        with: {name: "disposal-history-${{ matrix.year }}", path: hist, retention-days: 7}
