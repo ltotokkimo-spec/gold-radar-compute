@@ -1,0 +1,36 @@
+name: disposal-watch
+# 處置倒數：收盤後抓證交所／櫃買中心「公布注意」與「處置」公告，估計每檔最快幾日後進處置，寫 app/disposal-watch.json 給 App 個股標示（公開資料）
+on:
+  schedule:
+    - cron: '20 10 * * 1-5'
+    - cron: '50 12 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      dump: {description: "輸出欄位診斷", default: "false"}
+permissions: {contents: write}
+concurrency: {group: disposal-watch, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 取回交易日曆（私人庫行情檔，只用檔名與休市標記）
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          echo "::add-mask::$T"
+          Y=$(date -u -d '+8 hours' +%Y); PY=$((Y-1))
+          git clone -q --depth 1 --filter=blob:none --sparse -b data "https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git" priv >/dev/null 2>&1 && (cd priv && git sparse-checkout set data/raw/$Y data/raw/$PY >/dev/null 2>&1) || { echo "取不到資料分支"; exit 1; }
+      - name: 計算
+        run: |
+          D=""; [ "${{ github.event.inputs.dump }}" = "true" ] && D="--dump dump"
+          python tools/disposal_watch.py --raw priv/data/raw --out app/disposal-watch.json $D
+          [ -f dump/probe.json ] && cat dump/probe.json || true
+      - name: 存回 main
+        run: |
+          git config user.name disposal-bot; git config user.email bot@users.noreply.github.com
+          git add app/disposal-watch.json; git diff --cached --quiet && { echo 無變動; exit 0; }
+          git commit -qm "處置倒數更新 $(date -u -d '+8 hours' '+%F %H:%M')"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
