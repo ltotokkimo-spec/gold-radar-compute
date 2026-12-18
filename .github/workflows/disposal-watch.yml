@@ -28,9 +28,10 @@ jobs:
           D=""; [ "${{ github.event.inputs.dump }}" = "true" ] && D="--dump dump"
           python tools/disposal_watch.py --raw priv/data/raw --out app/disposal-watch.json $D
           [ -f dump/probe.json ] && cat dump/probe.json || true
+          python tools/market_tags.py --raw priv/data/raw --out app
       - name: 存回 main
         run: |
           git config user.name disposal-bot; git config user.email bot@users.noreply.github.com
-          git add app/disposal-watch.json; git diff --cached --quiet && { echo 無變動; exit 0; }
+          git add app/disposal-watch.json app/index-position.json app/flow-tags.json; git diff --cached --quiet && { echo 無變動; exit 0; }
           git commit -qm "處置倒數更新 $(date -u -d '+8 hours' '+%F %H:%M')"
           git pull -q --rebase origin main && git push -q origin HEAD:main
