@@ -16,12 +16,25 @@ def get(u):
         except Exception:
             if i == 2: raise
             time.sleep(2)
+def find_events(title):
+    """先用 public-search；舊網址失效（410）時改列出進行中事件逐頁比對標題。"""
+    try:
+        r = get(f"{G}/public-search?{urllib.parse.urlencode(dict(q=title, limit_per_type=10, events_status='active'))}")
+        return r.get("events", [])
+    except Exception as ex:
+        print("public-search 失敗，改用 /events 列表", repr(ex)[:80])
+    out = []
+    for off in range(0, 5000, 500):
+        page = get(f"{G}/events?{urllib.parse.urlencode(dict(closed='false', limit=500, offset=off))}")
+        if not page: break
+        out += [e for e in page if (e.get("title") or "").strip().lower() == title.lower()]
+        if out or len(page) < 500: break
+    return out
 def main(out):
     os.makedirs(out, exist_ok=True); rows = []
     for key, title in SERIES.items():
         try:
-            r = get(f"{G}/public-search?{urllib.parse.urlencode(dict(q=title, limit_per_type=10, events_status='active'))}")
-            ev = [e for e in r.get("events", []) if (e.get("title") or "").strip().lower() == title.lower()]
+            ev = [e for e in find_events(title) if (e.get("title") or "").strip().lower() == title.lower()]
             if not ev: print("找不到", key); continue
             m = ev[0]["markets"][0]; tok = json.loads(m["clobTokenIds"]); outs = json.loads(m.get("outcomes") or '["Yes","No"]')
             t = tok[outs.index("Yes")] if "Yes" in outs else tok[0]
@@ -31,7 +44,9 @@ def main(out):
         except Exception as ex:
             print("ERR", key, repr(ex)[:150])
         time.sleep(0.5)
-    import csv
+    import csv, sys
+    if not rows:
+        print("共 0 列：不覆蓋舊檔"); sys.exit(1)
     d = {}
     for dt, k, p in rows: d[(dt, k)] = p           # 同日取最後一筆
     with open(os.path.join(out, "polymarket.csv"), "w", newline="") as f:
