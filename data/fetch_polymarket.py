@@ -38,7 +38,11 @@ def main(out):
             if not ev: print("找不到", key); continue
             m = ev[0]["markets"][0]; tok = json.loads(m["clobTokenIds"]); outs = json.loads(m.get("outcomes") or '["Yes","No"]')
             t = tok[outs.index("Yes")] if "Yes" in outs else tok[0]
-            h = get(f"{C}/prices-history?market={t}&interval=max&fidelity=1440").get("history", [])
+            try:
+                h = get(f"{C}/prices-history?market={t}&interval=max&fidelity=1440").get("history", [])
+            except Exception as ex:  # 2026-12 起歷史網址回 410：改記當下中間價（每天一點，接在舊檔後面）
+                mid = float(get(f"{C}/midpoint?token_id={t}")["mid"])
+                h = [dict(t=int(time.time()), p=mid)]; print(key, "歷史網址失效，改用目前中間價", mid)
             for x in h: rows.append((datetime.fromtimestamp(x["t"], timezone.utc).strftime("%Y-%m-%d"), key, float(x["p"])))
             print(key, len(h), "點", h[0] if h else None, h[-1] if h else None)
         except Exception as ex:
@@ -48,10 +52,14 @@ def main(out):
     if not rows:
         print("共 0 列：不覆蓋舊檔"); sys.exit(1)
     d = {}
+    if PREV and os.path.exists(PREV):  # 先放舊檔，再用新抓的覆蓋同日同項
+        for r in csv.DictReader(open(PREV)): d[(r["date"], r["series"])] = float(r["p"])
     for dt, k, p in rows: d[(dt, k)] = p           # 同日取最後一筆
     with open(os.path.join(out, "polymarket.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["date", "series", "p"])
         for (dt, k), p in sorted(d.items()): w.writerow([dt, k, p])
     print("共", len(d), "列")
+PREV = None
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out/poly"); main(ap.parse_args().out)
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="out/poly"); ap.add_argument("--prev")
+    a = ap.parse_args(); PREV = a.prev; main(a.out)
