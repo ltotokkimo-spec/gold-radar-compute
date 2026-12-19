@@ -1,0 +1,2870 @@
+{
+ "asOf": "2026-12-17",
+ "note": "題材雷達（README §62）。stage：🌱起步／🔥主升／⚠️過熱／・平淡／🧊退燒；只做顯示，不是買賣規則。vr＝量能比（近5日成交值/近60日）、br＝站上月線比例、ex20＝20日超額（對0050）。",
+ "themes": {
+  "AI伺服器": {
+   "vr": 0.6,
+   "br": 0.38,
+   "ex20": 0.0097,
+   "ex5": -0.0088,
+   "stage": "・平淡",
+   "n": 13
+  },
+  "AI晶片ASIC": {
+   "vr": 0.96,
+   "br": 0.71,
+   "ex20": 0.0482,
+   "ex5": 0.0428,
+   "stage": "・平淡",
+   "n": 7
+  },
+  "CoWoS先進封裝": {
+   "vr": 0.49,
+   "br": 0.42,
+   "ex20": 0.0202,
+   "ex5": -0.0448,
+   "stage": "・平淡",
+   "n": 26
+  },
+  "測試介面": {
+   "vr": 0.41,
+   "br": 0.08,
+   "ex20": -0.0268,
+   "ex5": -0.0534,
+   "stage": "🧊退燒",
+   "n": 12
+  },
+  "矽光子CPO": {
+   "vr": 0.42,
+   "br": 0.39,
+   "ex20": -0.0364,
+   "ex5": -0.0689,
+   "stage": "🧊退燒",
+   "n": 18
+  },
+  "散熱": {
+   "vr": 0.48,
+   "br": 0.44,
+   "ex20": -0.0014,
+   "ex5": -0.0104,
+   "stage": "・平淡",
+   "n": 16
+  },
+  "電源": {
+   "vr": 0.63,
+   "br": 0.45,
+   "ex20": -0.0012,
+   "ex5": -0.0105,
+   "stage": "・平淡",
+   "n": 11
+  },
+  "PCB銅箔基板": {
+   "vr": 0.57,
+   "br": 0.34,
+   "ex20": 0.0338,
+   "ex5": -0.0344,
+   "stage": "・平淡",
+   "n": 29
+  },
+  "記憶體": {
+   "vr": 0.62,
+   "br": 0.47,
+   "ex20": 0.0595,
+   "ex5": 0.0115,
+   "stage": "・平淡",
+   "n": 19
+  },
+  "IC設計": {
+   "vr": 0.48,
+   "br": 0.59,
+   "ex20": 0.0258,
+   "ex5": 0.0071,
+   "stage": "・平淡",
+   "n": 34
+  },
+  "重電電網": {
+   "vr": 0.54,
+   "br": 0.6,
+   "ex20": 0.0195,
+   "ex5": 0.0073,
+   "stage": "・平淡",
+   "n": 15
+  },
+  "機器人": {
+   "vr": 1.76,
+   "br": 0.94,
+   "ex20": 0.28,
+   "ex5": 0.0288,
+   "stage": "🔥主升",
+   "n": 16
+  },
+  "低軌衛星": {
+   "vr": 0.47,
+   "br": 0.75,
+   "ex20": 0.0354,
+   "ex5": 0.0091,
+   "stage": "・平淡",
+   "n": 8
+  },
+  "網通": {
+   "vr": 0.85,
+   "br": 1.0,
+   "ex20": 0.1457,
+   "ex5": 0.0482,
+   "stage": "・平淡",
+   "n": 16
+  },
+  "被動元件": {
+   "vr": 0.25,
+   "br": 0.69,
+   "ex20": 0.0927,
+   "ex5": -0.0147,
+   "stage": "・平淡",
+   "n": 13
+  },
+  "貨櫃航運": {
+   "vr": 0.66,
+   "br": 0.33,
+   "ex20": 0.0045,
+   "ex5": 0.0026,
+   "stage": "・平淡",
+   "n": 3
+  },
+  "航空": {
+   "vr": 1.25,
+   "br": 0.75,
+   "ex20": -0.0286,
+   "ex5": 0.0404,
+   "stage": "・平淡",
+   "n": 4
+  },
+  "軍工無人機": {
+   "vr": 2.01,
+   "br": 0.83,
+   "ex20": 0.0666,
+   "ex5": 0.0077,
+   "stage": "🌱起步",
+   "n": 12
+  },
+  "PQC後量子密碼": {
+   "vr": 3.88,
+   "br": 1.0,
+   "ex20": 0.9436,
+   "ex5": 0.1442,
+   "stage": "⚠️過熱",
+   "n": 5
+  },
+  "散裝航運": {
+   "vr": 0.63,
+   "br": 0.12,
+   "ex20": -0.0218,
+   "ex5": -0.0225,
+   "stage": "🧊退燒",
+   "n": 8
+  },
+  "晶圓代工": {
+   "vr": 0.43,
+   "br": 0.0,
+   "ex20": -0.003,
+   "ex5": -0.01,
+   "stage": "🧊退燒",
+   "n": 4
+  },
+  "矽晶圓": {
+   "vr": 0.29,
+   "br": 0.75,
+   "ex20": 0.018,
+   "ex5": -0.0205,
+   "stage": "・平淡",
+   "n": 4
+  },
+  "第三代半導體": {
+   "vr": 0.2,
+   "br": 0.4,
+   "ex20": 0.0208,
+   "ex5": -0.0198,
+   "stage": "・平淡",
+   "n": 10
+  },
+  "光學鏡頭": {
+   "vr": 0.24,
+   "br": 0.5,
+   "ex20": -0.0145,
+   "ex5": -0.0105,
+   "stage": "・平淡",
+   "n": 8
+  },
+  "AI PC品牌": {
+   "vr": 0.58,
+   "br": 0.57,
+   "ex20": 0.0111,
+   "ex5": 0.0094,
+   "stage": "・平淡",
+   "n": 7
+  },
+  "連接器線材": {
+   "vr": 0.53,
+   "br": 0.58,
+   "ex20": 0.0671,
+   "ex5": -0.0018,
+   "stage": "・平淡",
+   "n": 12
+  },
+  "電動車": {
+   "vr": 0.7,
+   "br": 0.8,
+   "ex20": 0.0316,
+   "ex5": 0.0009,
+   "stage": "・平淡",
+   "n": 10
+  },
+  "綠能儲能": {
+   "vr": 0.35,
+   "br": 0.64,
+   "ex20": 0.0073,
+   "ex5": -0.0018,
+   "stage": "・平淡",
+   "n": 11
+  },
+  "面板MicroLED": {
+   "vr": 0.46,
+   "br": 0.33,
+   "ex20": -0.0328,
+   "ex5": -0.0217,
+   "stage": "🧊退燒",
+   "n": 9
+  },
+  "工業電腦": {
+   "vr": 1.28,
+   "br": 1.0,
+   "ex20": 0.2293,
+   "ex5": 0.0774,
+   "stage": "🔥主升",
+   "n": 11
+  },
+  "資安軟體": {
+   "vr": 4.23,
+   "br": 0.89,
+   "ex20": 0.5729,
+   "ex5": 0.215,
+   "stage": "⚠️過熱",
+   "n": 9
+  }
+ },
+ "stocks": {
+  "2317": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   }
+  ],
+  "2382": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   }
+  ],
+  "3231": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   }
+  ],
+  "6669": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   }
+  ],
+  "2356": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   },
+   {
+    "theme": "AI PC品牌",
+    "role": "related"
+   }
+  ],
+  "2376": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   },
+   {
+    "theme": "AI PC品牌",
+    "role": "related"
+   }
+  ],
+  "3706": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   }
+  ],
+  "4938": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   },
+   {
+    "theme": "AI PC品牌",
+    "role": "related"
+   }
+  ],
+  "2059": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   }
+  ],
+  "8210": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   }
+  ],
+  "3693": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   }
+  ],
+  "3013": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   }
+  ],
+  "6117": [
+   {
+    "theme": "AI伺服器",
+    "role": "core"
+   }
+  ],
+  "2357": [
+   {
+    "theme": "AI伺服器",
+    "role": "related"
+   },
+   {
+    "theme": "AI PC品牌",
+    "role": "core"
+   }
+  ],
+  "2324": [
+   {
+    "theme": "AI伺服器",
+    "role": "related"
+   },
+   {
+    "theme": "AI PC品牌",
+    "role": "core"
+   }
+  ],
+  "3533": [
+   {
+    "theme": "AI伺服器",
+    "role": "related"
+   },
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   }
+  ],
+  "3665": [
+   {
+    "theme": "AI伺服器",
+    "role": "related"
+   },
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   },
+   {
+    "theme": "電動車",
+    "role": "related"
+   }
+  ],
+  "3515": [
+   {
+    "theme": "AI伺服器",
+    "role": "related"
+   },
+   {
+    "theme": "AI PC品牌",
+    "role": "core"
+   }
+  ],
+  "3661": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "core"
+   },
+   {
+    "theme": "IC設計",
+    "role": "related"
+   }
+  ],
+  "3443": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "core"
+   },
+   {
+    "theme": "IC設計",
+    "role": "related"
+   }
+  ],
+  "3035": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "core"
+   },
+   {
+    "theme": "IC設計",
+    "role": "related"
+   }
+  ],
+  "6643": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "core"
+   },
+   {
+    "theme": "IC設計",
+    "role": "related"
+   }
+  ],
+  "3228": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "core"
+   },
+   {
+    "theme": "IC設計",
+    "role": "related"
+   }
+  ],
+  "8227": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "core"
+   }
+  ],
+  "8054": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "core"
+   },
+   {
+    "theme": "IC設計",
+    "role": "related"
+   }
+  ],
+  "2330": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "related"
+   },
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "related"
+   },
+   {
+    "theme": "晶圓代工",
+    "role": "core"
+   }
+  ],
+  "2454": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "related"
+   },
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "5274": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "related"
+   },
+   {
+    "theme": "IC設計",
+    "role": "core"
+   },
+   {
+    "theme": "PQC後量子密碼",
+    "role": "related"
+   }
+  ],
+  "3529": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "related"
+   },
+   {
+    "theme": "IC設計",
+    "role": "related"
+   },
+   {
+    "theme": "PQC後量子密碼",
+    "role": "core"
+   }
+  ],
+  "6533": [
+   {
+    "theme": "AI晶片ASIC",
+    "role": "related"
+   },
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "3711": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "3131": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "3583": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "6187": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "6640": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "2467": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "3680": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "7734": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "8027": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "6937": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "6196": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "2404": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "6139": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "6691": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "5536": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "3374": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   },
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   }
+  ],
+  "6147": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "5434": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "1560": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "8028": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "6664": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "6532": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "3413": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "3455": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "7751": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "3535": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "core"
+   }
+  ],
+  "2449": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "related"
+   },
+   {
+    "theme": "測試介面",
+    "role": "core"
+   },
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   }
+  ],
+  "6239": [
+   {
+    "theme": "CoWoS先進封裝",
+    "role": "related"
+   },
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "6515": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   }
+  ],
+  "6223": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   },
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   }
+  ],
+  "6510": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   }
+  ],
+  "6683": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   }
+  ],
+  "3264": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   }
+  ],
+  "6257": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   },
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   }
+  ],
+  "2360": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   },
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   }
+  ],
+  "7769": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   }
+  ],
+  "6706": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   },
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   }
+  ],
+  "3265": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   },
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   }
+  ],
+  "6217": [
+   {
+    "theme": "測試介面",
+    "role": "core"
+   }
+  ],
+  "3363": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "3081": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "3450": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "6442": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "4979": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "3163": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "4977": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "4908": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "3234": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "6451": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "6426": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "4991": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "2455": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   },
+   {
+    "theme": "第三代半導體",
+    "role": "related"
+   }
+  ],
+  "4971": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "6830": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "2426": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "6530": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "4956": [
+   {
+    "theme": "矽光子CPO",
+    "role": "core"
+   }
+  ],
+  "3105": [
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   },
+   {
+    "theme": "晶圓代工",
+    "role": "related"
+   },
+   {
+    "theme": "第三代半導體",
+    "role": "core"
+   }
+  ],
+  "8086": [
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   },
+   {
+    "theme": "晶圓代工",
+    "role": "related"
+   },
+   {
+    "theme": "第三代半導體",
+    "role": "core"
+   }
+  ],
+  "3019": [
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   },
+   {
+    "theme": "光學鏡頭",
+    "role": "core"
+   }
+  ],
+  "4976": [
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   },
+   {
+    "theme": "光學鏡頭",
+    "role": "core"
+   }
+  ],
+  "3714": [
+   {
+    "theme": "矽光子CPO",
+    "role": "related"
+   },
+   {
+    "theme": "面板MicroLED",
+    "role": "core"
+   }
+  ],
+  "3017": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "3324": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "3653": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "2421": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "6230": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "3483": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "8996": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "6805": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "2354": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "3338": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "6275": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "6591": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "3071": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "2241": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "6831": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "6125": [
+   {
+    "theme": "散熱",
+    "role": "core"
+   }
+  ],
+  "3605": [
+   {
+    "theme": "散熱",
+    "role": "related"
+   },
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   }
+  ],
+  "2308": [
+   {
+    "theme": "電源",
+    "role": "core"
+   },
+   {
+    "theme": "機器人",
+    "role": "related"
+   },
+   {
+    "theme": "電動車",
+    "role": "related"
+   }
+  ],
+  "2301": [
+   {
+    "theme": "電源",
+    "role": "core"
+   }
+  ],
+  "6412": [
+   {
+    "theme": "電源",
+    "role": "core"
+   }
+  ],
+  "6282": [
+   {
+    "theme": "電源",
+    "role": "core"
+   }
+  ],
+  "3015": [
+   {
+    "theme": "電源",
+    "role": "core"
+   }
+  ],
+  "2457": [
+   {
+    "theme": "電源",
+    "role": "core"
+   }
+  ],
+  "6409": [
+   {
+    "theme": "電源",
+    "role": "core"
+   }
+  ],
+  "3617": [
+   {
+    "theme": "電源",
+    "role": "core"
+   }
+  ],
+  "3032": [
+   {
+    "theme": "電源",
+    "role": "core"
+   }
+  ],
+  "3257": [
+   {
+    "theme": "電源",
+    "role": "core"
+   }
+  ],
+  "3078": [
+   {
+    "theme": "電源",
+    "role": "core"
+   }
+  ],
+  "2383": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "6274": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "6213": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "2368": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "3037": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "8046": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "3189": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "4958": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "3044": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "2313": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   },
+   {
+    "theme": "低軌衛星",
+    "role": "related"
+   }
+  ],
+  "3715": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "2367": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   },
+   {
+    "theme": "低軌衛星",
+    "role": "related"
+   }
+  ],
+  "2355": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "2316": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "8155": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "8213": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "6153": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "6269": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "5439": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "8358": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "5475": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "1815": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "1802": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "5340": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "8021": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "3563": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "3167": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "2493": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "5498": [
+   {
+    "theme": "PCB銅箔基板",
+    "role": "core"
+   }
+  ],
+  "2408": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "2344": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   },
+   {
+    "theme": "PQC後量子密碼",
+    "role": "related"
+   }
+  ],
+  "2337": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "8299": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "3260": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "4967": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "8271": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "2451": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "3006": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "5351": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "6531": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "8088": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "4973": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "5289": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "8150": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "8110": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "8112": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "6485": [
+   {
+    "theme": "記憶體",
+    "role": "core"
+   }
+  ],
+  "6770": [
+   {
+    "theme": "記憶體",
+    "role": "related"
+   },
+   {
+    "theme": "晶圓代工",
+    "role": "core"
+   }
+  ],
+  "2379": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "3034": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "5269": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "4966": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6526": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   },
+   {
+    "theme": "PQC後量子密碼",
+    "role": "related"
+   }
+  ],
+  "6415": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "4919": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "3227": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "2458": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "4961": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "3545": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "8081": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "4968": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6695": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6104": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6756": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6202": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "2401": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "3592": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "3014": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "2436": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6411": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6138": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6129": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6237": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6719": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "6462": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "4952": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "5471": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "8040": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "3530": [
+   {
+    "theme": "IC設計",
+    "role": "core"
+   }
+  ],
+  "1519": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "1503": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "1513": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "1514": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "2371": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "1504": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   },
+   {
+    "theme": "機器人",
+    "role": "related"
+   }
+  ],
+  "1605": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "1609": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "1608": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "1603": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "1617": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "1616": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "1618": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "9958": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "3708": [
+   {
+    "theme": "重電電網",
+    "role": "core"
+   }
+  ],
+  "2208": [
+   {
+    "theme": "重電電網",
+    "role": "related"
+   },
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "2049": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "1590": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "6215": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "2359": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "2464": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "6188": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "1597": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "4576": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "2395": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   },
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "6166": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   },
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "8234": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   },
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "8374": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "4562": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "4585": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "4583": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "4551": [
+   {
+    "theme": "機器人",
+    "role": "core"
+   }
+  ],
+  "4541": [
+   {
+    "theme": "機器人",
+    "role": "related"
+   },
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "5392": [
+   {
+    "theme": "機器人",
+    "role": "related"
+   }
+  ],
+  "3491": [
+   {
+    "theme": "低軌衛星",
+    "role": "core"
+   }
+  ],
+  "2314": [
+   {
+    "theme": "低軌衛星",
+    "role": "core"
+   }
+  ],
+  "3138": [
+   {
+    "theme": "低軌衛星",
+    "role": "core"
+   }
+  ],
+  "6271": [
+   {
+    "theme": "低軌衛星",
+    "role": "core"
+   }
+  ],
+  "2312": [
+   {
+    "theme": "低軌衛星",
+    "role": "core"
+   }
+  ],
+  "6672": [
+   {
+    "theme": "低軌衛星",
+    "role": "core"
+   }
+  ],
+  "3419": [
+   {
+    "theme": "低軌衛星",
+    "role": "core"
+   }
+  ],
+  "3178": [
+   {
+    "theme": "低軌衛星",
+    "role": "core"
+   }
+  ],
+  "6285": [
+   {
+    "theme": "低軌衛星",
+    "role": "related"
+   },
+   {
+    "theme": "網通",
+    "role": "core"
+   },
+   {
+    "theme": "PQC後量子密碼",
+    "role": "related"
+   }
+  ],
+  "5222": [
+   {
+    "theme": "低軌衛星",
+    "role": "related"
+   },
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "2345": [
+   {
+    "theme": "網通",
+    "role": "core"
+   },
+   {
+    "theme": "PQC後量子密碼",
+    "role": "related"
+   }
+  ],
+  "3380": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "5388": [
+   {
+    "theme": "網通",
+    "role": "core"
+   },
+   {
+    "theme": "PQC後量子密碼",
+    "role": "related"
+   }
+  ],
+  "3596": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "3704": [
+   {
+    "theme": "網通",
+    "role": "core"
+   },
+   {
+    "theme": "PQC後量子密碼",
+    "role": "related"
+   }
+  ],
+  "4906": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "2332": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "3558": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "2419": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "3062": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "3025": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "6216": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "3047": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "5353": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "6143": [
+   {
+    "theme": "網通",
+    "role": "core"
+   }
+  ],
+  "2327": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "2492": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "3026": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "2472": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "2478": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "2428": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "3236": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "6449": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "2375": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "3090": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "3624": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "6173": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "6834": [
+   {
+    "theme": "被動元件",
+    "role": "core"
+   }
+  ],
+  "2603": [
+   {
+    "theme": "貨櫃航運",
+    "role": "core"
+   }
+  ],
+  "2609": [
+   {
+    "theme": "貨櫃航運",
+    "role": "core"
+   }
+  ],
+  "2615": [
+   {
+    "theme": "貨櫃航運",
+    "role": "core"
+   }
+  ],
+  "2618": [
+   {
+    "theme": "航空",
+    "role": "core"
+   }
+  ],
+  "2610": [
+   {
+    "theme": "航空",
+    "role": "core"
+   }
+  ],
+  "2646": [
+   {
+    "theme": "航空",
+    "role": "core"
+   }
+  ],
+  "6757": [
+   {
+    "theme": "航空",
+    "role": "core"
+   }
+  ],
+  "2645": [
+   {
+    "theme": "航空",
+    "role": "related"
+   },
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "2634": [
+   {
+    "theme": "航空",
+    "role": "related"
+   },
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "8033": [
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "8222": [
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "2630": [
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "6753": [
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "3004": [
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "6829": [
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "3718": [
+   {
+    "theme": "軍工無人機",
+    "role": "core"
+   }
+  ],
+  "3362": [
+   {
+    "theme": "軍工無人機",
+    "role": "related"
+   },
+   {
+    "theme": "光學鏡頭",
+    "role": "core"
+   }
+  ],
+  "6418": [
+   {
+    "theme": "軍工無人機",
+    "role": "related"
+   }
+  ],
+  "6590": [
+   {
+    "theme": "PQC後量子密碼",
+    "role": "core"
+   }
+  ],
+  "7765": [
+   {
+    "theme": "PQC後量子密碼",
+    "role": "core"
+   },
+   {
+    "theme": "資安軟體",
+    "role": "core"
+   }
+  ],
+  "6690": [
+   {
+    "theme": "PQC後量子密碼",
+    "role": "core"
+   },
+   {
+    "theme": "資安軟體",
+    "role": "core"
+   }
+  ],
+  "8272": [
+   {
+    "theme": "PQC後量子密碼",
+    "role": "core"
+   },
+   {
+    "theme": "資安軟體",
+    "role": "related"
+   }
+  ],
+  "2412": [
+   {
+    "theme": "PQC後量子密碼",
+    "role": "related"
+   }
+  ],
+  "2606": [
+   {
+    "theme": "散裝航運",
+    "role": "core"
+   }
+  ],
+  "2637": [
+   {
+    "theme": "散裝航運",
+    "role": "core"
+   }
+  ],
+  "2605": [
+   {
+    "theme": "散裝航運",
+    "role": "core"
+   }
+  ],
+  "2617": [
+   {
+    "theme": "散裝航運",
+    "role": "core"
+   }
+  ],
+  "5608": [
+   {
+    "theme": "散裝航運",
+    "role": "core"
+   }
+  ],
+  "2612": [
+   {
+    "theme": "散裝航運",
+    "role": "core"
+   }
+  ],
+  "2641": [
+   {
+    "theme": "散裝航運",
+    "role": "core"
+   }
+  ],
+  "2601": [
+   {
+    "theme": "散裝航運",
+    "role": "core"
+   }
+  ],
+  "2303": [
+   {
+    "theme": "晶圓代工",
+    "role": "core"
+   }
+  ],
+  "5347": [
+   {
+    "theme": "晶圓代工",
+    "role": "core"
+   }
+  ],
+  "6488": [
+   {
+    "theme": "矽晶圓",
+    "role": "core"
+   },
+   {
+    "theme": "第三代半導體",
+    "role": "related"
+   }
+  ],
+  "6182": [
+   {
+    "theme": "矽晶圓",
+    "role": "core"
+   }
+  ],
+  "3532": [
+   {
+    "theme": "矽晶圓",
+    "role": "core"
+   }
+  ],
+  "5483": [
+   {
+    "theme": "矽晶圓",
+    "role": "core"
+   },
+   {
+    "theme": "第三代半導體",
+    "role": "related"
+   }
+  ],
+  "3016": [
+   {
+    "theme": "矽晶圓",
+    "role": "related"
+   },
+   {
+    "theme": "第三代半導體",
+    "role": "core"
+   }
+  ],
+  "3707": [
+   {
+    "theme": "第三代半導體",
+    "role": "core"
+   }
+  ],
+  "2481": [
+   {
+    "theme": "第三代半導體",
+    "role": "core"
+   }
+  ],
+  "8261": [
+   {
+    "theme": "第三代半導體",
+    "role": "core"
+   }
+  ],
+  "5299": [
+   {
+    "theme": "第三代半導體",
+    "role": "core"
+   }
+  ],
+  "6435": [
+   {
+    "theme": "第三代半導體",
+    "role": "core"
+   }
+  ],
+  "2342": [
+   {
+    "theme": "第三代半導體",
+    "role": "core"
+   }
+  ],
+  "3317": [
+   {
+    "theme": "第三代半導體",
+    "role": "core"
+   }
+  ],
+  "8255": [
+   {
+    "theme": "第三代半導體",
+    "role": "related"
+   },
+   {
+    "theme": "電動車",
+    "role": "core"
+   }
+  ],
+  "3008": [
+   {
+    "theme": "光學鏡頭",
+    "role": "core"
+   }
+  ],
+  "3406": [
+   {
+    "theme": "光學鏡頭",
+    "role": "core"
+   }
+  ],
+  "3504": [
+   {
+    "theme": "光學鏡頭",
+    "role": "core"
+   }
+  ],
+  "6209": [
+   {
+    "theme": "光學鏡頭",
+    "role": "core"
+   }
+  ],
+  "3630": [
+   {
+    "theme": "光學鏡頭",
+    "role": "core"
+   }
+  ],
+  "2353": [
+   {
+    "theme": "AI PC品牌",
+    "role": "core"
+   }
+  ],
+  "2377": [
+   {
+    "theme": "AI PC品牌",
+    "role": "core"
+   }
+  ],
+  "3005": [
+   {
+    "theme": "AI PC品牌",
+    "role": "core"
+   }
+  ],
+  "2331": [
+   {
+    "theme": "AI PC品牌",
+    "role": "core"
+   }
+  ],
+  "3023": [
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   },
+   {
+    "theme": "電動車",
+    "role": "related"
+   }
+  ],
+  "6290": [
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   }
+  ],
+  "3092": [
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   }
+  ],
+  "5457": [
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   }
+  ],
+  "2392": [
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   }
+  ],
+  "3217": [
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   }
+  ],
+  "6205": [
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   }
+  ],
+  "6134": [
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   }
+  ],
+  "3526": [
+   {
+    "theme": "連接器線材",
+    "role": "core"
+   }
+  ],
+  "6279": [
+   {
+    "theme": "連接器線材",
+    "role": "related"
+   },
+   {
+    "theme": "電動車",
+    "role": "core"
+   }
+  ],
+  "1536": [
+   {
+    "theme": "電動車",
+    "role": "core"
+   }
+  ],
+  "2231": [
+   {
+    "theme": "電動車",
+    "role": "core"
+   }
+  ],
+  "1319": [
+   {
+    "theme": "電動車",
+    "role": "core"
+   }
+  ],
+  "1522": [
+   {
+    "theme": "電動車",
+    "role": "core"
+   }
+  ],
+  "2497": [
+   {
+    "theme": "電動車",
+    "role": "core"
+   }
+  ],
+  "3003": [
+   {
+    "theme": "電動車",
+    "role": "core"
+   }
+  ],
+  "6605": [
+   {
+    "theme": "電動車",
+    "role": "core"
+   }
+  ],
+  "2258": [
+   {
+    "theme": "電動車",
+    "role": "core"
+   }
+  ],
+  "2201": [
+   {
+    "theme": "電動車",
+    "role": "related"
+   }
+  ],
+  "2207": [
+   {
+    "theme": "電動車",
+    "role": "related"
+   }
+  ],
+  "4739": [
+   {
+    "theme": "電動車",
+    "role": "related"
+   },
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "3576": [
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "6443": [
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "6244": [
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "6477": [
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "3691": [
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "6869": [
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "6121": [
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "3211": [
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "3323": [
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "8038": [
+   {
+    "theme": "綠能儲能",
+    "role": "core"
+   }
+  ],
+  "2409": [
+   {
+    "theme": "面板MicroLED",
+    "role": "core"
+   }
+  ],
+  "3481": [
+   {
+    "theme": "面板MicroLED",
+    "role": "core"
+   }
+  ],
+  "6116": [
+   {
+    "theme": "面板MicroLED",
+    "role": "core"
+   }
+  ],
+  "8069": [
+   {
+    "theme": "面板MicroLED",
+    "role": "core"
+   }
+  ],
+  "6854": [
+   {
+    "theme": "面板MicroLED",
+    "role": "core"
+   }
+  ],
+  "3527": [
+   {
+    "theme": "面板MicroLED",
+    "role": "core"
+   }
+  ],
+  "6176": [
+   {
+    "theme": "面板MicroLED",
+    "role": "core"
+   }
+  ],
+  "8105": [
+   {
+    "theme": "面板MicroLED",
+    "role": "core"
+   }
+  ],
+  "6414": [
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "8114": [
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "3022": [
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "6579": [
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "8050": [
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "6206": [
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "2397": [
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "3479": [
+   {
+    "theme": "工業電腦",
+    "role": "core"
+   }
+  ],
+  "6614": [
+   {
+    "theme": "資安軟體",
+    "role": "core"
+   }
+  ],
+  "2471": [
+   {
+    "theme": "資安軟體",
+    "role": "core"
+   }
+  ],
+  "6752": [
+   {
+    "theme": "資安軟體",
+    "role": "core"
+   }
+  ],
+  "6183": [
+   {
+    "theme": "資安軟體",
+    "role": "core"
+   }
+  ],
+  "6231": [
+   {
+    "theme": "資安軟體",
+    "role": "core"
+   }
+  ],
+  "6214": [
+   {
+    "theme": "資安軟體",
+    "role": "core"
+   }
+  ],
+  "6148": [
+   {
+    "theme": "資安軟體",
+    "role": "core"
+   }
+  ],
+  "6140": [
+   {
+    "theme": "資安軟體",
+    "role": "related"
+   }
+  ],
+  "6811": [
+   {
+    "theme": "資安軟體",
+    "role": "related"
+   }
+  ],
+  "5203": [
+   {
+    "theme": "資安軟體",
+    "role": "related"
+   }
+  ],
+  "3029": [
+   {
+    "theme": "資安軟體",
+    "role": "related"
+   }
+  ],
+  "2480": [
+   {
+    "theme": "資安軟體",
+    "role": "related"
+   }
+  ],
+  "2453": [
+   {
+    "theme": "資安軟體",
+    "role": "related"
+   }
+  ],
+  "6112": [
+   {
+    "theme": "資安軟體",
+    "role": "related"
+   }
+  ]
+ }
+}
