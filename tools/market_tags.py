@@ -43,6 +43,13 @@ def twse_recent():
     return out
 
 
+# 壓回機率（2013–2026 回測，私人庫 tools/index_resistance_study.py；從下方接近到 1.5% 內、前 10 日都在下方）
+# down5＝之後 5 個交易日收低的比例；brk＝5 日內站上該價位 1% 以上的比例；base＝所有交易日 5 日收低的比例（42%）。
+PULLBACK = {"月線": (39, 0.38, 0.38), "季線": (28, 0.43, 0.29), "半年線": (21, 0.57, 0.19),
+            "年線": (5, 0.40, 0.40), "60日前高": (65, 0.49, 0.08)}
+PULLBACK_BASE = 0.42
+
+
 def index_position(out):
     rows = twii(); last = rows[-1][0]
     rows += sorted((d, v) for d, v in twse_recent().items() if d > last)
@@ -57,9 +64,17 @@ def index_position(out):
         if -0.015 <= gap < 0: near.append(name)
     def g(x): return f"{x['name']} {x['gap'] * 100:+.1f}%"
     text = f"大盤收盤 {close:,.0f}：距 " + "、".join(g(x) for x in levels) + "。"
+    pb = []
     if near:
         text += f"目前在{'、'.join(near)}下方 1.5% 內。"
-    json.dump(dict(version=1, asOf=d, close=round(close, 2), levels=levels, near=near, text=text, note=NOTE_INDEX,
+        for nm in near:
+            n, dn, brk = PULLBACK[nm]
+            pb.append(dict(name=nm, n=n, down5=dn, base=PULLBACK_BASE, breakout=brk))
+            cmp = "略高於平常" if dn > PULLBACK_BASE + 0.05 else ("略低於平常" if dn < PULLBACK_BASE - 0.05 else "和平常差不多")
+            text += (f"歷史上（2013 年起 {n} 次）碰到{nm}後 5 天收低的機率 {dn:.0%}，平常是 {PULLBACK_BASE:.0%}，{cmp}"
+                     f"；5 天內站上去的 {brk:.0%}。")
+        text += "這是過去的比例，回測沒有通過（2000–2012 與 2013–2026 結果不一致），只當參考，不是預測。"
+    json.dump(dict(version=1, asOf=d, close=round(close, 2), levels=levels, near=near, pullback=pb, text=text, note=NOTE_INDEX,
                    updated=(datetime.now(timezone.utc) + timedelta(hours=8)).strftime("%Y-%m-%d %H:%M")),
               open(os.path.join(out, "index-position.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(text)
