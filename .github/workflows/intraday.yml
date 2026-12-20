@@ -45,3 +45,21 @@ jobs:
           if [ "${{ github.event.inputs.loop }}" = "true" ]; then
             while [ "$(date -u +%H%M)" -lt 0540 ]; do sleep 600; once; done
           fi
+      - name: 新買入持股盤中移動停損檢查（私人資料，只讀取不印出內容）
+        continue-on-error: true
+        env: {T: "${{ secrets.MODEL_REPO_TOKEN }}"}
+        run: |
+          set +x
+          echo "::add-mask::$T"
+          R="https://x-access-token:$T@github.com/ltotokkimo-spec/gold-radar-model.git"
+          git clone -q --depth 1 --filter=blob:none --sparse -b main "$R" pm2 >/dev/null 2>&1 || { echo "停損檢查：取不到私人庫"; exit 0; }
+          cd pm2 && git sparse-checkout set --no-cone /state/holdings_watch/trail.json /state/line-notify.json >/dev/null 2>&1 && cd ..
+          [ -f pm2/state/holdings_watch/trail.json ] || { echo "停損檢查：尚無追蹤清單"; exit 0; }
+          python tools/trail_check.py --trail pm2/state/holdings_watch/trail.json --line pm2/state/line-notify.json --raw priv/data/raw 2>/dev/null | tail -1
+          cd pm2
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name intraday-bot; git config user.email bot@users.noreply.github.com
+            git add -A; git commit -qm "盤中移動停損觸發（自動）" >/dev/null 2>&1
+            for i in 1 2 3; do git push -q origin HEAD:main >/dev/null 2>&1 && { echo "停損檢查：已寫回"; break; } || { git pull -q --rebase origin main >/dev/null 2>&1; sleep 3; }; done
+          fi
+          git push --dry-run -q origin HEAD:main >/dev/null 2>&1 && echo "停損檢查：私人庫寫入權限正常" || echo "停損檢查：私人庫沒有寫入權限（觸發時無法寫回）"
