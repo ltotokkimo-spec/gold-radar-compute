@@ -49,12 +49,12 @@ def main():
     T = json.load(open(a.trail, encoding="utf-8")); pct, fixed = T.get("pct", .12), T.get("fixed", .08)
     live = [i for i in T.get("items", []) if i.get("active", True) and not i.get("fired")]
     if not live: print("無追蹤中的新買入持股"); return 0
-    q = json.load(open(a.mock)) if a.mock else fetch(live); hit = 0; N = json.load(open(a.line, encoding="utf-8"))
+    q = json.load(open(a.mock)) if a.mock else fetch(live); hit = miss = 0; N = json.load(open(a.line, encoding="utf-8"))
     for it in live:
         m = q.get(it["code"])
-        if not m: continue
+        if not m: miss += 1; continue
         px, hi = quote(m)
-        if not px: continue
+        if not px: miss += 1; continue
         peak = max([float(it["cost"]), px, hi or px] + day_highs(a.raw, it["code"], it["since"]))
         stop = round(max(it["cost"] * (1 - fixed), peak * (1 - pct)), 2)
         if px <= stop:
@@ -64,5 +64,5 @@ def main():
             it["fired"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 8 * 3600)); hit += 1
     if hit:
         json.dump(T, open(a.trail, "w", encoding="utf-8"), ensure_ascii=False, indent=1); json.dump(N, open(a.line, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("檢查", len(live), "檔，觸發", hit, "檔"); return hit
+    print("檢查", len(live) - miss, "檔，觸發", hit, "檔，取不到報價", miss, "檔"); return -1 if miss else hit
 if __name__ == "__main__": sys.exit(0 if main() >= 0 else 1)
