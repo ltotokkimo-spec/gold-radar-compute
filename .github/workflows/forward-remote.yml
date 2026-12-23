@@ -23,6 +23,8 @@ jobs:
           git clone -q --depth 1 -b main "$U" m >/dev/null 2>&1 || { echo "取不到私人庫"; exit 1; }
           git clone -q --depth 1 -b data "$U" m/databranch >/dev/null 2>&1 || { echo "取不到資料分支"; exit 1; }
           git clone -q --depth 1 -b extrahist "$U" m/xh >/dev/null 2>&1 || { echo "取不到 extrahist"; exit 1; }
+          # 集保週資料（只取 tdcc_holders；取不到不影響其他步驟）
+          { git clone -q --depth 1 --filter=blob:none --no-checkout -b extra "$U" exb && ( cd exb && git sparse-checkout set --no-cone '/*/tdcc_holders.json.gz' && git checkout -q ); } >/dev/null 2>&1 || echo "取不到集保資料"
       - name: 執行（輸出全部靜默）
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
@@ -42,6 +44,7 @@ jobs:
           r signal python tools/signal_eval.py data/raw
           r shap python tools/shap_explain.py data/raw
           r chip python tools/chip_update.py
+          r holders python tools/holders_track.py data/raw ../exb
           r consensus python tools/forward_consensus.py data/raw xh/hist
           r ctrack python tools/consensus_track.py data/raw
           r appvote python tools/appvote_track.py data/raw
