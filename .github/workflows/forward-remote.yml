@@ -46,6 +46,7 @@ jobs:
           r chip python tools/chip_update.py
           r holders python tools/holders_track.py data/raw ../exb
           r fiifirst python tools/fii_first_forward.py data/raw
+          r candtrack python tools/cand_track.py daily data/raw
           r consensus python tools/forward_consensus.py data/raw xh/hist
           r ctrack python tools/consensus_track.py data/raw
           r appvote python tools/appvote_track.py data/raw
