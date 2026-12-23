@@ -31,6 +31,24 @@ def fetch(items):
                 break
             except Exception: time.sleep(2)
     return out
+def parse_backup(j, now=None):
+    """Yahoo 分鐘線 → 和證交所相同的欄位；不是今天、或盤中（13:30 前）最後成交已超過 40 分鐘就不用"""
+    now = now or time.time(); m = j["chart"]["result"][0]["meta"]; px, t = m.get("regularMarketPrice"), m.get("regularMarketTime")
+    day = lambda x: time.strftime("%Y%m%d", time.gmtime(x + 8 * 3600)); hm = time.strftime("%H%M", time.gmtime((t or 0) + 8 * 3600))
+    if not px or not t or day(t) != day(now) or (now - t > 2400 and hm < "1325"): return None
+    return dict(z=px, h=m.get("regularMarketDayHigh") or px, backup=hm[:2] + ":" + hm[2:])
+def fetch_backup(items):
+    """證交所沒回應時的備用報價（約慢 20 分鐘）"""
+    import requests
+    out = {}
+    for i in items:
+        for host in ("query1", "query2"):
+            try:
+                r = requests.get(f"https://{host}.finance.yahoo.com/v8/finance/chart/{i['code']}.{'TWO' if i['mkt'] == 'otc' else 'TW'}", params={"interval": "1m", "range": "1d"}, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+                m = parse_backup(r.json())
+                if m: out[i["code"]] = m; break
+            except Exception: pass
+    return out
 def day_highs(raw, code, since):
     out = []
     for f in sorted(glob.glob(os.path.join(raw, "20*", "*.twse_q.json.gz"))):
@@ -49,7 +67,8 @@ def main():
     T = json.load(open(a.trail, encoding="utf-8")); pct, fixed = T.get("pct", .12), T.get("fixed", .08)
     live = [i for i in T.get("items", []) if i.get("active", True) and not i.get("fired")]
     if not live: print("無追蹤中的新買入持股"); return 0
-    q = json.load(open(a.mock)) if a.mock else fetch(live); hit = miss = 0; N = json.load(open(a.line, encoding="utf-8"))
+    q = json.load(open(a.mock)) if a.mock else fetch(live); hit = miss = 0
+    lack = [i for i in live if not (q.get(i["code"]) and quote(q[i["code"]])[0])]; bk = {} if a.mock or not lack else fetch_backup(lack); q.update(bk); N = json.load(open(a.line, encoding="utf-8"))
     for it in live:
         m = q.get(it["code"])
         if not m: miss += 1; continue
@@ -59,10 +78,11 @@ def main():
         stop = round(max(it["cost"] * (1 - fixed), peak * (1 - pct)), 2)
         if px <= stop:
             why = "成本 −%d%%" % round(fixed * 100) if it["cost"] * (1 - fixed) >= peak * (1 - pct) else "加入後最高價 %s −%d%%" % (round(peak, 2), round(pct * 100))
-            N.setdefault("pending", []).append({"urgent": True, "text": f"【移動停損・即時】{it['name']} 現價 {px}，已跌到停損價 {stop}（{why}）。只是提醒，不會自動賣出，是否賣出請自行決定；賣出後請回報價格與股數，我幫你記帳。"})
+            late = f"（備用報價，成交時間 {m['backup']}，可能較慢，請先看券商現價）" if m.get("backup") else ""
+            N.setdefault("pending", []).append({"urgent": True, "text": f"【移動停損・即時】{it['name']} 現價 {px}，已跌到停損價 {stop}（{why}）{late}。只是提醒，不會自動賣出，是否賣出請自行決定；賣出後請回報價格與股數，我幫你記帳。"})
             it["last"] = dict(px=px, peak=round(peak, 2), stop=stop)
             it["fired"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 8 * 3600)); hit += 1
     if hit:
         json.dump(T, open(a.trail, "w", encoding="utf-8"), ensure_ascii=False, indent=1); json.dump(N, open(a.line, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("檢查", len(live) - miss, "檔，觸發", hit, "檔，取不到報價", miss, "檔"); return -1 if miss else hit
+    print("檢查", len(live) - miss, "檔，觸發", hit, "檔，取不到報價", miss, "檔，用備用報價", len(bk), "檔"); return -1 if miss else hit
 if __name__ == "__main__": sys.exit(0 if main() >= 0 else 1)
