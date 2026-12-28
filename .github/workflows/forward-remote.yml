@@ -62,6 +62,7 @@ jobs:
           r holdings python tools/holdings_watch.py data/raw
           r scorecard python tools/model_scorecard.py data/raw
           r combo81 python tools/combo81_forward.py data/raw
+          r nearhigh python tools/nearhigh_forward.py data/raw
           r rebound python tools/rebound_forward.py data/raw
           r highwin python tools/make_highwin.py data/raw state/watch/high-win.json
           r overview python tools/make_overview.py
