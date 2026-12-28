@@ -1,7 +1,7 @@
 {
  "version": 1,
- "asOf": "20261224",
- "updated": "2026-12-28 16:21",
+ "asOf": "20261228",
+ "updated": "2026-12-28 21:41",
  "rule": "法人先買（外資＋投信 5 日買超占成交金額 10% 以上、20 日漲跌 −5%～+10%）＋沒有漲過頭（離 20 日線不到 20%、5 日漲不到 10%）＋模型 2 票看好",
  "caveat": "是記錄，不是買進建議。回測沒有通過標準：扣成本後平均仍輸元大台灣50。",
  "groups": [
@@ -31,20 +31,7 @@
      -0.0044
     ]
    },
-   "stocks": [
-    {
-     "code": "6670",
-     "name": "復盛應用",
-     "close": 290.0,
-     "chg": -0.0153,
-     "gap20": 0.0333,
-     "foreign5": 422123.0,
-     "trust5": 114304.0,
-     "votes": 2,
-     "rank": 4,
-     "appBuy": true
-    }
-   ]
+   "stocks": []
   },
   {
    "key": "three",
@@ -74,99 +61,39 @@
    },
    "stocks": [
     {
+     "code": "9945",
+     "name": "潤泰新",
+     "close": 26.35,
+     "chg": 0.0038,
+     "gap20": 0.0353,
+     "foreign5": 5253084.0,
+     "trust5": 0,
+     "votes": 2,
+     "rank": 21,
+     "appBuy": false
+    },
+    {
      "code": "8112",
      "name": "至上",
-     "close": 79.2,
-     "chg": 0.0141,
-     "gap20": 0.0242,
-     "foreign5": 887979.0,
-     "trust5": 1821620.0,
+     "close": 79.1,
+     "chg": -0.0013,
+     "gap20": 0.0225,
+     "foreign5": 436010.0,
+     "trust5": 1243474.0,
      "votes": 2,
-     "rank": 17,
-     "appBuy": false
-    },
-    {
-     "code": "2489",
-     "name": "瑞軒",
-     "close": 28.05,
-     "chg": 0.0072,
-     "gap20": -0.028,
-     "foreign5": 3261776.0,
-     "trust5": -24900.0,
-     "votes": 2,
-     "rank": 70,
-     "appBuy": false
-    },
-    {
-     "code": "4938",
-     "name": "和碩",
-     "close": 83.8,
-     "chg": 0.0084,
-     "gap20": 0.0087,
-     "foreign5": 7154967.0,
-     "trust5": -2896146.0,
-     "votes": 2,
-     "rank": 74,
-     "appBuy": false
-    },
-    {
-     "code": "2006",
-     "name": "東和鋼鐵",
-     "close": 88.9,
-     "chg": -0.0067,
-     "gap20": 0.0331,
-     "foreign5": 2620880.0,
-     "trust5": 1096351.0,
-     "votes": 2,
-     "rank": 126,
+     "rank": 113,
      "appBuy": false
     },
     {
      "code": "2353",
      "name": "宏碁",
-     "close": 28.75,
-     "chg": 0.0017,
-     "gap20": 0.0229,
-     "foreign5": 11081162.0,
-     "trust5": -4280106.0,
+     "close": 29.2,
+     "chg": 0.0157,
+     "gap20": 0.0361,
+     "foreign5": 7233257.0,
+     "trust5": 2325370.0,
      "votes": 2,
-     "rank": 160,
-     "appBuy": false
-    },
-    {
-     "code": "9945",
-     "name": "潤泰新",
-     "close": 26.25,
-     "chg": 0.0194,
-     "gap20": 0.0327,
-     "foreign5": 6000653.0,
-     "trust5": 7283.0,
-     "votes": 2,
-     "rank": 161,
-     "appBuy": false
-    },
-    {
-     "code": "2609",
-     "name": "陽明",
-     "close": 60.4,
-     "chg": 0.0033,
-     "gap20": 0.0464,
-     "foreign5": 4500860.0,
-     "trust5": 11911973.0,
-     "votes": 2,
-     "rank": 166,
-     "appBuy": false
-    },
-    {
-     "code": "3673",
-     "name": "TPK-KY",
-     "close": 54.8,
-     "chg": 0.0167,
-     "gap20": 0.0548,
-     "foreign5": 2851006.0,
-     "trust5": 0,
-     "votes": 2,
-     "rank": 195,
+     "rank": 188,
      "appBuy": false
     }
    ]
