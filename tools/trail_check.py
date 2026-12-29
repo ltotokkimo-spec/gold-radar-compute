@@ -1,7 +1,7 @@
 """新買入持股的盤中移動停損檢查（私人資料只讀不印；README §70 於私人庫）。
 輸入：私人庫 state/holdings_watch/trail.json（items: code、name、mkt tse/otc、since、cost、active、fired）。
 停損價 = max(成本×(1−fixed)，加入後最高價×(1−pct))；加入後最高價 = 加入日之後各日最高價（日資料）與今天盤中最高價的最大值，加入當天以成本為起點。
-另查 stops（固定停損價：code、name、mkt、price、label、fired）：現價 < price 就觸發，每條只通知一次。
+另查 stops（固定停損價：code、name、mkt、price、label、fired）：現價 < price 就觸發；above=true 則是現價 >= price 觸發（賣點）；每條只通知一次。
 現價 ≤ 停損價 → 在 state/line-notify.json 的 pending 加一則 {urgent:true,text}（由 Claude 的 LINE 排程立刻發出），並標記 fired。
 為避免私人資料外洩，只印筆數，不印代號／價格。用法：python tools/trail_check.py --trail T.json --line L.json --raw data/raw [--mock mock.json]"""
 import argparse, glob, gzip, json, os, sys, time
@@ -87,7 +87,11 @@ def main():
             it["fired"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 8 * 3600)); hit += 1
     for it in fix:
         m = q.get(it["code"]); px = quote(m)[0] if m else None
-        if px and px < it["price"]:
+        if px and it.get("above"):
+            if px >= it["price"]:
+                N.setdefault("pending", []).append({"urgent": True, "text": f"【賣點・即時】{it['name']} 盤中現價 {px}，已漲到 {it['price']}{slow(m)}。計畫：{it['label']}。只是提醒，不會自動賣出；賣出後請更新 App「我的持股」或回報價格與股數。"})
+                it["fired"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 8 * 3600)); it["px"] = px; hit += 1
+        elif px and px < it["price"]:
             N.setdefault("pending", []).append({"urgent": True, "text": f"【停損・即時】{it['name']} 盤中現價 {px}，已跌破停損價 {it['price']}{slow(m)}。計畫：{it['label']}。只是提醒，不會自動賣出；賣出後請更新 App「我的持股」或回報價格與股數。"})
             it["fired"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime(time.time() + 8 * 3600)); it["px"] = px; hit += 1
     if hit:
