@@ -1,7 +1,7 @@
 {
  "version": 1,
- "asOf": "20261228",
- "updated": "2026-12-29 07:05",
+ "asOf": "20261229",
+ "updated": "2026-12-29 21:14",
  "rule": "依證交所／櫃買中心「公布注意」紀錄估計：連續 3 日（第一款）、連續 5 日、10 日內 6 次、30 日內 12 次（第一～八款）；處置公告後重新計算。最快 N 日＝之後每天都被注意時，第 N 個交易日開始處置。",
  "caveat": "估計值、未計豁免條件，只是提醒、不是買賣規則；以交易所公告為準",
  "errors": [],
@@ -30,22 +30,22 @@
   "5212": {
    "name": "凌網",
    "market": "tpex",
-   "status": "即將處置",
+   "status": "處置中",
    "start": "20261229",
    "end": "20270105",
    "reason": "連續5個營業日",
-   "label": "12/29 起處置，1/5 出關",
+   "label": "處置中，1/5 出關",
    "ff_pre": 0.04,
    "history": "歷史參考（2018～2026 共 3,500 多次處置，分段驗證過）：出關後 20 個交易日約 6 成落後大盤（中位數落後約 5～6%），主要是漲多拉回；只是參考，不是買賣規則。"
   },
   "52121": {
    "name": "凌網一",
    "market": "tpex",
-   "status": "即將處置",
+   "status": "處置中",
    "start": "20261229",
    "end": "20270105",
    "reason": "轉(交)換公司債之標的證券經本中心或臺灣證券交易所發布處置",
-   "label": "12/29 起處置，1/5 出關"
+   "label": "處置中，1/5 出關"
   },
   "3259": {
    "name": "鑫創",
@@ -95,30 +95,6 @@
    "ff_during": -0.003,
    "history": "歷史參考（2018～2026 共 3,500 多次處置，分段驗證過）：出關後 20 個交易日約 6 成落後大盤（中位數落後約 5～6%），主要是漲多拉回；只是參考，不是買賣規則。"
   },
-  "8272": {
-   "name": "全景軟體",
-   "market": "tpex",
-   "status": "處置中",
-   "start": "20261221",
-   "end": "20261228",
-   "reason": "最近10個營業日內有6個營業日",
-   "label": "處置中，12/28 出關",
-   "ff_pre": 0.078,
-   "ff_during": 0.028,
-   "history": "歷史參考（2018～2026 共 3,500 多次處置，分段驗證過）：出關後 20 個交易日約 6 成落後大盤（中位數落後約 5～6%），主要是漲多拉回；只是參考，不是買賣規則。"
-  },
-  "8932": {
-   "name": "智通*",
-   "market": "tpex",
-   "status": "處置中",
-   "start": "20261221",
-   "end": "20261228",
-   "reason": "連續3個營業日",
-   "label": "處置中，12/28 出關",
-   "ff_pre": 0.173,
-   "ff_during": -0.026,
-   "history": "歷史參考（2018～2026 共 3,500 多次處置，分段驗證過）：出關後 20 個交易日約 6 成落後大盤（中位數落後約 5～6%），主要是漲多拉回；只是參考，不是買賣規則。"
-  },
   "7717": {
    "name": "萊德光電-KY",
    "market": "tpex",
@@ -131,62 +107,32 @@
    "ff_during": 0.047,
    "history": "歷史參考（2018～2026 共 3,500 多次處置，分段驗證過）：出關後 20 個交易日約 6 成落後大盤（中位數落後約 5～6%），主要是漲多拉回；只是參考，不是買賣規則。"
   },
-  "3564": {
-   "name": "其陽",
-   "market": "tpex",
-   "status": "處置中",
-   "start": "20261217",
-   "end": "20261228",
-   "reason": "連續3個營業日及沖銷標準",
-   "label": "處置中，12/28 出關",
-   "ff_pre": 0.001,
-   "ff_during": 0.015,
-   "history": "歷史參考（2018～2026 共 3,500 多次處置，分段驗證過）：出關後 20 個交易日約 6 成落後大盤（中位數落後約 5～6%），主要是漲多拉回；只是參考，不是買賣規則。"
-  },
-  "35642": {
-   "name": "其陽二",
-   "market": "tpex",
-   "status": "處置中",
-   "start": "20261217",
-   "end": "20261228",
-   "reason": "轉(交)換公司債之標的證券經本中心或臺灣證券交易所發布處置",
-   "label": "處置中，12/28 出關"
-  },
   "054455": {
    "name": "聯電統一61購06",
    "market": "twse",
-   "status": "即將處置",
+   "status": "處置中",
    "start": "20261229",
    "end": "20270105",
    "reason": "連續三次",
-   "label": "12/29 起處置，1/5 出關"
+   "label": "處置中，1/5 出關"
   },
   "059421": {
    "name": "景碩統一68購01",
    "market": "twse",
-   "status": "即將處置",
+   "status": "處置中",
    "start": "20261229",
    "end": "20270105",
    "reason": "連續三次",
-   "label": "12/29 起處置，1/5 出關"
-  },
-  "059664": {
-   "name": "緯穎中信63購01",
-   "market": "twse",
-   "status": "處置中",
-   "start": "20261221",
-   "end": "20261228",
-   "reason": "連續三次",
-   "label": "處置中，12/28 出關"
+   "label": "處置中，1/5 出關"
   },
   "080708": {
    "name": "誠美材台新62購01",
    "market": "twse",
-   "status": "即將處置",
+   "status": "處置中",
    "start": "20261229",
    "end": "20270105",
    "reason": "連續三次",
-   "label": "12/29 起處置，1/5 出關"
+   "label": "處置中，1/5 出關"
   },
   "6614": {
    "name": "資拓宏宇",
@@ -200,70 +146,70 @@
    "ff_during": 0.026,
    "history": "歷史參考（2018～2026 共 3,500 多次處置，分段驗證過）：出關後 20 個交易日約 6 成落後大盤（中位數落後約 5～6%），主要是漲多拉回；只是參考，不是買賣規則。"
   },
-  "1784": {
-   "name": "訊聯",
+  "3081": {
+   "name": "聯亞",
    "market": "tpex",
    "status": "注意",
    "days_min": 4,
    "need_more": 3,
    "rule": "連續 3 日（第一款）",
-   "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
-   "noticed_today": true
-  },
-  "3441": {
-   "name": "聯一光",
-   "market": "tpex",
-   "status": "注意",
-   "days_min": 4,
-   "need_more": 3,
-   "rule": "連續 3 日（第一款）",
-   "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
    "noticed_today": true
   },
   "3664": {
    "name": "安瑞-KY",
    "market": "tpex",
    "status": "注意",
-   "days_min": 2,
-   "need_more": 1,
+   "days_min": 1,
+   "need_more": 0,
    "rule": "連續 3 日（第一款）",
    "date_min": "20261230",
-   "label": "最快 2 日後（12/30 起）進處置",
+   "label": "最快 1 日後（12/30 起）進處置",
    "noticed_today": true
   },
   "4174": {
    "name": "浩鼎",
    "market": "tpex",
    "status": "注意",
-   "days_min": 2,
-   "need_more": 1,
+   "days_min": 1,
+   "need_more": 0,
    "rule": "連續 3 日（第一款）",
    "date_min": "20261230",
-   "label": "最快 2 日後（12/30 起）進處置",
+   "label": "最快 1 日後（12/30 起）進處置",
+   "noticed_today": true
+  },
+  "4510": {
+   "name": "高鋒",
+   "market": "tpex",
+   "status": "注意",
+   "days_min": 4,
+   "need_more": 3,
+   "rule": "連續 3 日（第一款）",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
    "noticed_today": true
   },
   "5353": {
    "name": "台林",
    "market": "tpex",
    "status": "注意",
-   "days_min": 3,
-   "need_more": 2,
+   "days_min": 2,
+   "need_more": 1,
    "rule": "連續 3 日（第一款）",
    "date_min": "20261231",
-   "label": "最快 3 日後（12/31 起）進處置",
+   "label": "最快 2 日後（12/31 起）進處置",
    "noticed_today": true
   },
-  "6245": {
-   "name": "立端",
+  "5490": {
+   "name": "同亨",
    "market": "tpex",
    "status": "注意",
    "days_min": 4,
    "need_more": 3,
    "rule": "連續 3 日（第一款）",
-   "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
    "noticed_today": true
   },
   "6470": {
@@ -273,41 +219,74 @@
    "days_min": 4,
    "need_more": 3,
    "rule": "連續 3 日（第一款）",
-   "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
    "noticed_today": true
   },
-  "6588": {
-   "name": "東典光電",
+  "6733": {
+   "name": "博晟生醫",
    "market": "tpex",
    "status": "注意",
    "days_min": 3,
    "need_more": 2,
-   "rule": "連續 5 日",
+   "rule": "連續 3 日（第一款）",
+   "date_min": "20270105",
+   "label": "最快 3 日後（1/5 起）進處置",
+   "noticed_today": true
+  },
+  "6865": {
+   "name": "偉康科技",
+   "market": "tpex",
+   "status": "注意",
+   "days_min": 4,
+   "need_more": 3,
+   "rule": "連續 3 日（第一款）",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
+   "noticed_today": true
+  },
+  "6907": {
+   "name": "雅特力-KY",
+   "market": "tpex",
+   "status": "注意",
+   "days_min": 4,
+   "need_more": 3,
+   "rule": "連續 3 日（第一款）",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
+   "noticed_today": true
+  },
+  "7714": {
+   "name": "創泓科技",
+   "market": "tpex",
+   "status": "注意",
+   "days_min": 4,
+   "need_more": 3,
+   "rule": "連續 3 日（第一款）",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
+   "noticed_today": true
+  },
+  "8050": {
+   "name": "廣積",
+   "market": "tpex",
+   "status": "注意",
+   "days_min": 4,
+   "need_more": 3,
+   "rule": "連續 3 日（第一款）",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
+   "noticed_today": true
+  },
+  "8272": {
+   "name": "全景軟體",
+   "market": "tpex",
+   "status": "注意",
+   "days_min": 2,
+   "need_more": 1,
+   "rule": "10 日內 6 次",
    "date_min": "20261231",
-   "label": "最快 3 日後（12/31 起）進處置",
-   "noticed_today": true
-  },
-  "6884": {
-   "name": "海柏特",
-   "market": "tpex",
-   "status": "注意",
-   "days_min": 4,
-   "need_more": 3,
-   "rule": "連續 3 日（第一款）",
-   "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
-   "noticed_today": true
-  },
-  "6925": {
-   "name": "意藍",
-   "market": "tpex",
-   "status": "注意",
-   "days_min": 4,
-   "need_more": 3,
-   "rule": "連續 3 日（第一款）",
-   "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
+   "label": "最快 2 日後（12/31 起）進處置",
    "noticed_today": true
   },
   "3558": {
@@ -317,30 +296,30 @@
    "days_min": 3,
    "need_more": 2,
    "rule": "10 日內 6 次",
-   "date_min": "20261231",
-   "label": "最快 3 日後（12/31 起）進處置",
+   "date_min": "20270105",
+   "label": "最快 3 日後（1/5 起）進處置",
    "noticed_today": false
   },
-  "7767": {
-   "name": "仁大資訊",
-   "market": "tpex",
-   "status": "注意",
-   "days_min": 3,
-   "need_more": 2,
-   "rule": "10 日內 6 次",
-   "date_min": "20261231",
-   "label": "最快 3 日後（12/31 起）進處置",
-   "noticed_today": false
-  },
-  "2033": {
-   "name": "佳大",
+  "1597": {
+   "name": "直得",
    "market": "twse",
    "status": "注意",
    "days_min": 4,
    "need_more": 3,
    "rule": "連續 3 日（第一款）",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
+   "noticed_today": true
+  },
+  "2033": {
+   "name": "佳大",
+   "market": "twse",
+   "status": "注意",
+   "days_min": 3,
+   "need_more": 2,
+   "rule": "連續 5 日",
    "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
+   "label": "最快 3 日後（1/5 起）進處置",
    "noticed_today": true
   },
   "2359": {
@@ -350,74 +329,52 @@
    "days_min": 4,
    "need_more": 3,
    "rule": "連續 3 日（第一款）",
-   "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
    "noticed_today": true
   },
-  "2468": {
-   "name": "華經",
+  "2464": {
+   "name": "盟立",
    "market": "twse",
    "status": "注意",
    "days_min": 4,
    "need_more": 3,
    "rule": "連續 3 日（第一款）",
-   "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
-   "noticed_today": true
-  },
-  "2471": {
-   "name": "資通",
-   "market": "twse",
-   "status": "注意",
-   "days_min": 4,
-   "need_more": 3,
-   "rule": "連續 3 日（第一款）",
-   "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
-   "noticed_today": true
-  },
-  "3189": {
-   "name": "景碩",
-   "market": "twse",
-   "status": "注意",
-   "days_min": 4,
-   "need_more": 3,
-   "rule": "連續 3 日（第一款）",
-   "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
    "noticed_today": true
   },
   "3593": {
    "name": "力銘",
    "market": "twse",
    "status": "注意",
-   "days_min": 3,
-   "need_more": 2,
+   "days_min": 2,
+   "need_more": 1,
    "rule": "連續 3 日（第一款）",
    "date_min": "20261231",
-   "label": "最快 3 日後（12/31 起）進處置",
+   "label": "最快 2 日後（12/31 起）進處置",
    "noticed_today": true
   },
-  "3596": {
-   "name": "智易",
+  "4540": {
+   "name": "全球傳動",
    "market": "twse",
    "status": "注意",
-   "days_min": 3,
-   "need_more": 2,
+   "days_min": 4,
+   "need_more": 3,
    "rule": "連續 3 日（第一款）",
-   "date_min": "20261231",
-   "label": "最快 3 日後（12/31 起）進處置",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
    "noticed_today": true
   },
   "5388": {
    "name": "中磊",
    "market": "twse",
    "status": "注意",
-   "days_min": 2,
-   "need_more": 1,
+   "days_min": 1,
+   "need_more": 0,
    "rule": "連續 3 日（第一款）",
    "date_min": "20261230",
-   "label": "最快 2 日後（12/30 起）進處置",
+   "label": "最快 1 日後（12/30 起）進處置",
    "noticed_today": true
   },
   "6416": {
@@ -427,8 +384,19 @@
    "days_min": 4,
    "need_more": 3,
    "rule": "連續 3 日（第一款）",
+   "date_min": "20270106",
+   "label": "最快 4 日後（1/6 起）進處置",
+   "noticed_today": true
+  },
+  "6541": {
+   "name": "泰福-KY",
+   "market": "twse",
+   "status": "注意",
+   "days_min": 3,
+   "need_more": 2,
+   "rule": "連續 3 日（第一款）",
    "date_min": "20270105",
-   "label": "最快 4 日後（1/5 起）進處置",
+   "label": "最快 3 日後（1/5 起）進處置",
    "noticed_today": true
   },
   "7765": {
@@ -438,19 +406,19 @@
    "days_min": 2,
    "need_more": 1,
    "rule": "10 日內 6 次",
-   "date_min": "20261230",
-   "label": "最快 2 日後（12/30 起）進處置",
-   "noticed_today": false
+   "date_min": "20261231",
+   "label": "最快 2 日後（12/31 起）進處置",
+   "noticed_today": true
   },
   "7823": {
    "name": "奧義賽博-KY創",
    "market": "twse",
    "status": "注意",
-   "days_min": 2,
-   "need_more": 1,
+   "days_min": 1,
+   "need_more": 0,
    "rule": "連續 3 日（第一款）",
    "date_min": "20261230",
-   "label": "最快 2 日後（12/30 起）進處置",
+   "label": "最快 1 日後（12/30 起）進處置",
    "noticed_today": true
   },
   "9103": {
@@ -460,9 +428,9 @@
    "days_min": 2,
    "need_more": 1,
    "rule": "10 日內 6 次",
-   "date_min": "20261230",
-   "label": "最快 2 日後（12/30 起）進處置",
-   "noticed_today": false
+   "date_min": "20261231",
+   "label": "最快 2 日後（12/31 起）進處置",
+   "noticed_today": true
   }
  }
 }
