@@ -65,6 +65,7 @@ jobs:
           r aetf python tools/activeetf_forward.py data/raw
           r nearhigh python tools/nearhigh_forward.py data/raw
           r rebound python tools/rebound_forward.py data/raw
+          r combo90 python tools/combo_aetf.py data/raw
           r highwin python tools/make_highwin.py data/raw state/watch/high-win.json
           r overview python tools/make_overview.py
       - name: 存回私人庫 main
