@@ -70,6 +70,7 @@ jobs:
           r kdtheme python tools/kd_theme_forward.py data/raw ../themes.json
           curl -sfL -m 60 -o ../disposal.json "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/app/disposal-watch.json" || echo "取不到處置名單"
           r exitex python tools/exit_exclude_forward.py data/raw ../themes.json ../disposal.json
+          r flow99 python tools/flow_forward.py data/raw xh/hist
           r topicnews python tools/topic_news.py ../exb
           r steady python tools/steady_forward.py data/raw
           mkdir -p ../nn; for f in name_news.py stock_names.json; do curl -sfL -m 60 -o ../nn/$f "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/data/$f" || echo "取不到 $f"; done
