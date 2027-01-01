@@ -24,9 +24,10 @@ jobs:
           pip install -q pandas numpy >/dev/null 2>&1; python tools/risk_score.py >/dev/null 2>&1; b=$?
           mkdir -p ../pub && curl -sfL -m 60 -o ../pub/fetch_news.py "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/data/fetch_news.py"
           timeout 420 python tools/holiday_recap.py fetch ../pub >/dev/null 2>&1 || echo "整理步驟失敗"
-          mkdir -p state/holiday
+          timeout 240 python tools/llm_extra.py fetch >/dev/null 2>&1 || echo "標題步驟失敗"
+          mkdir -p state/holiday state/forward_llm2
           git config user.name overnight-bot; git config user.email noreply@github.com
-          git add state/overnight state/overnight_latest.json state/line-notify.json state/risk_score state/holiday
+          git add state/overnight state/overnight_latest.json state/line-notify.json state/risk_score state/holiday state/forward_llm2
           git diff --cached --quiet && exit $a
           git commit -qm "美股夜間風險（公開庫執行）$(date -u +%F)" >/dev/null 2>&1
           for i in 1 2 3; do git pull -q --rebase origin main >/dev/null 2>&1; git push -q origin HEAD:main >/dev/null 2>&1 && exit $a; sleep 5; done

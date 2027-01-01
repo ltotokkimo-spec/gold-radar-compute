@@ -59,6 +59,7 @@ jobs:
           r views python tools/make_model_views.py data/raw state/watch/model-views.json
           r insights python tools/make_insights.py data/raw state/watch/insights.json
           r llm python tools/llm_eval.py data/raw
+          r llmextra python tools/llm_extra.py eval data/raw
           r holdings python tools/holdings_watch.py data/raw
           r scorecard python tools/model_scorecard.py data/raw
           r combo81 python tools/combo81_forward.py data/raw
